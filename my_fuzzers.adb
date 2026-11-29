@@ -15,5 +15,5 @@ package body My_Fuzzers is
       return Result'Access;
 
    end Suite;
- 
+
 end My_Fuzzers;
