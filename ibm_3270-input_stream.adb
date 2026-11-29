@@ -27,6 +27,7 @@ package body IBM_3270.Input_Stream is
       First_Field : Boolean;
       Attribute_Count : Natural;
       Underscored : Boolean;
+      C : Wide_Character;
    begin
       To_Do := Bytes_In.Last_Index - Bytes_In.First_Index + 1;
       Index := Bytes_In.First_Index;
@@ -154,11 +155,19 @@ package body IBM_3270.Input_Stream is
                      To_Do := 0;
                   end if;
                when others =>
-                  Lines.Append (
-                     L,
-                     P.To_Wide_Character (
-                        Bytes_In.Element (Index)),
-                     Ada.Strings.Right);
+                  C := P.To_Wide_Character (Bytes_In.Element (Index));
+                  if C < Wide_Character'Val (32) then
+                     null;
+                  elsif C > Wide_Character'Val (126) and
+                     C < Wide_Character'Val (160)
+                  then
+                     null;
+                  else
+                     Lines.Append (
+                        L,
+                        C,
+                        Ada.Strings.Right);
+                  end if;
                   To_Do := To_Do - 1;
                   Index := Index + 1;
             end case;
