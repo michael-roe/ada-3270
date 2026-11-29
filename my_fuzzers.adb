@@ -1,5 +1,6 @@
 with AUnit.Test_Suites;
 with IBM_3270.Input_Stream.Fuzzers;
+with IBM_3270.Structured_Field_Parser.Fuzzers;
 
 package body My_Fuzzers is
 
@@ -7,10 +8,13 @@ package body My_Fuzzers is
 
    Fuzzer_1 : aliased IBM_3270.Input_Stream.Fuzzers.Input_Stream_Fuzzer;
 
+   Fuzzer_2 : aliased IBM_3270.Structured_Field_Parser.Fuzzers.Structured_Field_Fuzzer;
+
    function Suite return AUnit.Test_Suites.Access_Test_Suite is
    begin
 
       AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_1'Access);
+      AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_2'Access);
 
       return Result'Access;
 
