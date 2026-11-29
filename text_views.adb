@@ -118,18 +118,20 @@ package body Text_Views is
       --  Ada.Text_IO.Put (Natural'Image (Y));
       --  Ada.Text_IO.Put (")");
       --  Ada.Text_IO.New_Line;
-      Line_Number := 36 * V.Page_Number + Y - 4;
-      if Line_Number > V.Text.Last_Index then
-         Extra_Lines := Line_Number - V.Text.Last_Index;
-         for J in 1 .. Extra_Lines - 1 loop
-            Line_Vectors.Append (V.Text, Blank_Line);
-         end loop;
-         Line_Vectors.Append (V.Text, L);
-      else
-         Line_Vectors.Replace_Element (
-            V.Text,
-            Line_Number,
-            L);
+      if Y > 3 then
+         Line_Number := 36 * V.Page_Number + Y - 4;
+         if Line_Number > V.Text.Last_Index then
+            Extra_Lines := Line_Number - V.Text.Last_Index;
+            for J in 1 .. Extra_Lines - 1 loop
+               Line_Vectors.Append (V.Text, Blank_Line);
+            end loop;
+            Line_Vectors.Append (V.Text, L);
+         else
+            Line_Vectors.Replace_Element (
+               V.Text,
+               Line_Number,
+               L);
+         end if;
       end if;
 
    end Update_Field;
