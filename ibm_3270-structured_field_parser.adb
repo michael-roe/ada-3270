@@ -122,6 +122,10 @@ package body IBM_3270.Structured_Field_Parser is
             exit;
          end if;
 
+         if Length > To_Do then
+            exit;
+         end if;
+
          if Length > 3 then
             if Bytes_In.Element (Index + 2) = 16#81# then
                if Bytes_In.Element (Index + 3) = 16#85# then
