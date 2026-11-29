@@ -98,26 +98,33 @@ package body IBM_3270.Input_Stream is
                   To_Do := To_Do - 1;
                   Index := Index + 1;
                when IBM_3270.Start_Field_Extended =>
-                  Ada.Text_IO.Put_Line ("Input_Stream: Start Field Extended");
+                  --  Ada.Text_IO.Put_Line (
+                  --     "Input_Stream: Start Field Extended");
                   if To_Do >= 2 then
                      Attribute_Count := Natural (Bytes_In.Element (Index + 1));
                      if To_Do >= 2 + 2 * Attribute_Count then
                         for J in 0 .. Attribute_Count - 1 loop
                            case Bytes_In.Element (Index + 2 * J + 2) is
                               when IBM_3270.Attribute_Basic =>
-                                 Ada.Text_IO.Put_Line ("Basic");
+                                 --  Ada.Text_IO.Put_Line ("Basic");
+                                 null;
                               when IBM_3270.Attribute_Highlight =>
-                                 Ada.Text_IO.Put_Line ("Highlight");
+                                 --  Ada.Text_IO.Put_Line ("Highlight");
+                                 null;
                               when IBM_3270.Attribute_Foreground_Color =>
-                                 Ada.Text_IO.Put_Line ("Foreground Color");
+                                 --  Ada.Text_IO.Put_Line ("Foreground Color");
+                                 null;
                               when IBM_3270.Attribute_Background_Color =>
-                                 Ada.Text_IO.Put_Line ("Background Color");
+                                 --  Ada.Text_IO.Put_Line ("Background Color");
+                                 null;
                               when IBM_3270.Attribute_Validation =>
-                                 Ada.Text_IO.Put_Line ("Validation");
+                                 --  Ada.Text_IO.Put_Line ("Validation");
+                                 null;
                               when others =>
-                                 Byte_Text_IO.Put (Bytes_In.Element (
-                                    Index + 2 * J + 2), Base => 16);
-                                 Ada.Text_IO.New_Line;
+                                 --  Byte_Text_IO.Put (Bytes_In.Element (
+                                 --     Index + 2 * J + 2), Base => 16);
+                                 --  Ada.Text_IO.New_Line;
+                                 null;
                            end case;
                         end loop;
                         To_Do := To_Do - (2 + 2 * Attribute_Count);
