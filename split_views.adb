@@ -144,7 +144,7 @@ package body Split_Views is
                   null;
             end case;
          end if;
-      elsif Y > 21 then
+      elsif Y > 21 and Y < 40 then
          V.Edit (Y - 22) := L;
       end if;
 
