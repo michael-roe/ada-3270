@@ -55,6 +55,8 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
       Gen : Random_Bytes.Generator;
    begin
 
+      Random_Bytes.Reset (Gen);
+
       for J in 1 .. 1000 loop
          Bytes_In.Clear;
          Random_Byte_Vectors.Random (Bytes_In, Gen);
