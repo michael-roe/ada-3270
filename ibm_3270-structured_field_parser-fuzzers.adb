@@ -1,5 +1,7 @@
+with Ada.Text_IO;
 with AUnit; use AUnit;
 with AUnit.Test_Cases; use AUnit.Test_Cases;
+with Buffer;
 with Byte_Vectors;
 with Random_Bytes;
 with Random_Byte_Vectors;
@@ -65,6 +67,32 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
 
    end Fuzz_Parser;
 
+   procedure Fuzz_Parser_2 (T : in out AUnit.Test_Cases.Test_Case'Class) is
+      Bytes_In : Byte_Vectors.Vector;
+      Gen : Random_Bytes.Generator;
+      Len : Buffer.Byte;
+   begin
+
+      Random_Bytes.Reset (Gen);
+
+      for J in 1 .. 1000 loop
+         Bytes_In.Clear;
+         Len := Random_Bytes.Random (Gen);
+         if Len = 0 then
+            Len := 1;
+         end if;
+         Bytes_In.Append (Random_Bytes.Random (Gen));
+         Bytes_In.Append (0);
+         Bytes_In.Append (Len);
+         Bytes_In.Append (16#81#);
+         for K in 1 .. Len - 1 loop
+            Bytes_In.Append (Random_Bytes.Random (Gen));
+         end loop;
+         Parse (Bytes_In, D'Access);
+      end loop;
+
+   end Fuzz_Parser_2;
+
    procedure Register_Tests (T : in out Structured_Field_Fuzzer) is
       use AUnit.Test_Cases.Registration;
    begin
@@ -72,11 +100,14 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
       Register_Routine (T, Fuzz_Parser'Access,
          "Fuzz_Parser");
 
+      Register_Routine (T, Fuzz_Parser_2'Access,
+         "Fuzz_Parser_2");
+
    end Register_Tests;
 
    function Name (T : Structured_Field_Fuzzer) return Message_String is
    begin
-      return Format ("IBM_3270.Structured_Field_Parser.Fuzzer");
+      return Format ("IBM_3270.Structured_Field_Parser.Fuzzers");
    end Name;
 
 end IBM_3270.Structured_Field_Parser.Fuzzers;

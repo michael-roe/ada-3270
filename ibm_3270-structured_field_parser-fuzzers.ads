@@ -11,4 +11,6 @@ package IBM_3270.Structured_Field_Parser.Fuzzers is
 
    procedure Fuzz_Parser (T : in out AUnit.Test_Cases.Test_Case'Class);
 
+   procedure Fuzz_Parser_2 (T : in out AUnit.Test_Cases.Test_Case'Class);
+
 end IBM_3270.Structured_Field_Parser.Fuzzers;
