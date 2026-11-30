@@ -16,6 +16,7 @@ with Login_Views;
 with Progress_Views;
 with Outputable_Views;
 with IBM_3270;
+with IBM_3270.Structured_Fields;
 with Lines;
 with Line_Vectors;
 with View_Text_IO;
@@ -49,11 +50,16 @@ package body IBM_3270_Event_Handlers is
       Go_Ahead  : in out Boolean) is
    begin
 
-      for J in Screen_Message'Range loop
-         Bytes_Out.Append (Screen_Message (J));
-      end loop;
+      if V.State = Query_Terminal then
+         Bytes_Out.Append (IBM_3270.IBM_Write_Structured);
+         IBM_3270.Structured_Fields.Read_Partition_Query (Bytes_Out);
+      else
+         for J in Screen_Message'Range loop
+            Bytes_Out.Append (Screen_Message (J));
+         end loop;
 
-      V.Current.To_Physical (Bytes_Out, P);
+         V.Current.To_Physical (Bytes_Out, P);
+      end if;
 
       Go_Ahead := True;
 
@@ -107,7 +113,12 @@ package body IBM_3270_Event_Handlers is
 
       AID := V.Current.Get_AID;
 
-      if AID = IBM_3270.AID_PF7 then
+      if AID = IBM_3270.AID_SF then
+         Ada.Text_IO.Put_Line ("Structured Field");
+         if V.State = Query_Terminal then
+            V.State := Login_Panel;
+         end if;
+      elsif AID = IBM_3270.AID_PF7 then
          V.Pageable.Prev_Page;
       elsif AID = IBM_3270.AID_PF8 then
          V.Pageable.Next_Page;
@@ -205,7 +216,7 @@ package body IBM_3270_Event_Handlers is
       V.Pageable := Main_Menu'Access;
       V.JSONable := Main_Menu'Access;
       V.Outputable := Intent_Input'Access;
-      V.State := Login_Panel;
+      V.State := Query_Terminal;
 
       Lines.Set_Bounded_Wide_String (L, "Login");
       Login_Screen.Set_Title (L);
