@@ -5,28 +5,28 @@ with Byte_Text_IO;
 package body IBM_3270.Structured_Field_Parser is
 
    procedure Parse_Character_Set (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access);
+      Length : Natural);
 
    procedure Parse_Highlighting (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access);
+      Length : Natural);
 
    procedure Parse_Reply_Modes (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access);
+      Length : Natural);
 
    procedure Parse_Character_Set (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access) is
+      Length : Natural) is
       Header_Length : Natural;
       Descriptor_Length : Natural;
       Descriptor_Count : Natural;
@@ -45,7 +45,7 @@ package body IBM_3270.Structured_Field_Parser is
                Index + Header_Length + J * Descriptor_Length + 5)) +
                Natural (Bytes_In.Element (
                   Index + Header_Length + J * Descriptor_Length + 6));
-            D.Update_Code_Page (Code_Page);
+            IBM_3270.Drivers.Update_Code_Page (D, Code_Page);
          end loop;
 
       end if;
@@ -53,10 +53,10 @@ package body IBM_3270.Structured_Field_Parser is
    end Parse_Character_Set;
 
    procedure Parse_Highlighting (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access) is
+      Length : Natural) is
       Descriptors : Natural;
       B : Buffer.Byte;
    begin
@@ -89,23 +89,25 @@ package body IBM_3270.Structured_Field_Parser is
    end Parse_Highlighting;
 
    procedure Parse_Reply_Modes (
+      D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
       Index : Natural;
-      Length : Natural;
-      D : IBM_3270.Drivers.Driver_Access) is
+      Length : Natural) is
    begin
 
       for J in 4 .. Length - 1 loop
          if Bytes_In.Element (Index + J) < 3 then
             D.Update_Reply_Mode (IBM_3270_Orders.Reply_Mode'Val (
                Bytes_In.Element (Index + J)));
+            null;
          end if;
       end loop;
 
    end Parse_Reply_Modes;
 
-   procedure Parse (Bytes_In : Byte_Vectors.Vector;
-      D : IBM_3270.Drivers.Driver_Access) is
+   procedure Parse (
+      D : in out IBM_3270.Drivers.Driver'Class;
+      Bytes_In : Byte_Vectors.Vector) is
       To_Do : Natural;
       Index : Natural;
       Length : Natural;
@@ -133,11 +135,11 @@ package body IBM_3270.Structured_Field_Parser is
          if Length > 3 then
             if Bytes_In.Element (Index + 2) = 16#81# then
                if Bytes_In.Element (Index + 3) = 16#85# then
-                  Parse_Character_Set (Bytes_In, Index, Length, D);
+                  Parse_Character_Set (D, Bytes_In, Index, Length);
                elsif Bytes_In.Element (Index + 3) = 16#87# then
-                  Parse_Highlighting (Bytes_In, Index, Length, D);
+                  Parse_Highlighting (D, Bytes_In, Index, Length);
                elsif Bytes_In.Element (Index + 3) = 16#88# then
-                  Parse_Reply_Modes (Bytes_In, Index, Length, D);
+                  Parse_Reply_Modes (D, Bytes_In, Index, Length);
                end if;
             end if;
          end if;

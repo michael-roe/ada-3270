@@ -103,7 +103,7 @@ package body IBM_3270.Structured_Field_Parser.Tests is
          Supported_Reply_Modes (J) := False;
       end loop;
 
-      IBM_3270.Structured_Field_Parser.Parse (Bytes_In, TD'Access);
+      IBM_3270.Structured_Field_Parser.Parse (TD, Bytes_In);
 
       Assert (Has_Page_310, "Code Page 310 not reported");
       Assert (Has_Page_500, "Code Page 500 not reported");

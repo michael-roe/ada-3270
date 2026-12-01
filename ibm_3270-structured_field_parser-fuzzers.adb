@@ -62,7 +62,7 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
       for J in 1 .. 1000 loop
          Bytes_In.Clear;
          Random_Byte_Vectors.Random (Bytes_In, Gen);
-         Parse (Bytes_In, D'Access);
+         Parse (D, Bytes_In);
       end loop;
 
    end Fuzz_Parser;
@@ -88,7 +88,7 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
          for K in 1 .. Len - 1 loop
             Bytes_In.Append (Random_Bytes.Random (Gen));
          end loop;
-         Parse (Bytes_In, D'Access);
+         Parse (D, Bytes_In);
       end loop;
 
    end Fuzz_Parser_2;
