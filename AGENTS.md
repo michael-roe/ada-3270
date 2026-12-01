@@ -40,9 +40,14 @@ See style.md for a summary.
   - Byte_Vectors
 
 - Character Set Conversion
+  - Code_Page_037
   - Code_Page_310
   - Code_Page_500
   - Code_Page_870
+  - Code_Page_875
+  - Code_Page_880
+  - Code_Page_924
+  - Code_Page_1025
   - Code_Pages
   - Emoji
 
@@ -62,6 +67,8 @@ See style.md for a summary.
   - IBM_3270_Orders
   - IBM_3270.Input_Stream
   - IBM_3270.Output_Stream
+  - IBM_3270.Structured_Fields
+  - IBM_3270.Structured_Field_Parser
 
 - IBM Common User Access
   - Checkbox_Views
