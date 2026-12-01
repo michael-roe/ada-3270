@@ -5,7 +5,7 @@ package body Random_Byte_Vectors is
 
    procedure Random (
       V : in out Byte_Vectors.Vector;
-      Gen : in Random_Bytes.Generator) is
+      Gen : Random_Bytes.Generator) is
       L : Buffer.Byte;
    begin
 
