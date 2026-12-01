@@ -2,7 +2,7 @@ with IBM_3270_Orders;
 
 package IBM_3270.Drivers is
 
-   type Driver is abstract tagged null record;
+   type Driver is interface;
 
    procedure Update_Code_Page (
      D : in out Driver;

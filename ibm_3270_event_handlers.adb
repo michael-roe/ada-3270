@@ -17,6 +17,7 @@ with Progress_Views;
 with Outputable_Views;
 with IBM_3270;
 with IBM_3270.Structured_Fields;
+with IBM_3270.Structured_Field_Parser;
 with Lines;
 with Line_Vectors;
 with View_Text_IO;
@@ -115,6 +116,7 @@ package body IBM_3270_Event_Handlers is
 
       if AID = IBM_3270.AID_SF then
          Ada.Text_IO.Put_Line ("Structured Field");
+         IBM_3270.Structured_Field_Parser.Parse (V, Bytes_In);
          if V.State = Query_Terminal then
             V.State := Login_Panel;
          end if;
@@ -316,5 +318,34 @@ package body IBM_3270_Event_Handlers is
       V.TX2 := TX;
 
    end Set_RX_TX;
+
+   procedure Update_Code_Page (
+     D : in out IBM_3270_Handler;
+     Code_Page : Integer) is
+   begin
+
+      Ada.Text_IO.Put ("Code_Page = ");
+      Ada.Integer_Text_IO.Put (Code_Page);
+      Ada.Text_IO.New_Line;
+
+   end Update_Code_Page;
+
+   procedure Update_Highlighting (
+      D : in out IBM_3270_Handler;
+      Highlighting : IBM_3270_Orders.Highlighting) is
+   begin
+
+      null;
+
+   end Update_Highlighting;
+
+   procedure Update_Reply_Mode (
+      D : in out IBM_3270_Handler;
+      Reply_Mode : IBM_3270_Orders.Reply_Mode) is
+   begin
+
+      null;
+
+   end Update_Reply_Mode;
 
 end IBM_3270_Event_Handlers;
