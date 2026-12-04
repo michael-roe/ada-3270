@@ -76,7 +76,7 @@ package body Login_Views is
       IBM_3270_Orders.Set_Buffer_Address (Bytes_Out, 79, 9);
       Code_Page_310.Append (Bytes_Out, Box_Drawing.Vertical);
 
-      for J in 10 .. 41 loop
+      for J in 10 .. 22 loop
          Panel_Elements.Box_Sides (J, P, Bytes_Out);
       end loop;
 
@@ -84,7 +84,7 @@ package body Login_Views is
       --  The login screen does not have a function key area
       --
 
-      Panel_Elements.Box_Bottom (42, P, Bytes_Out);
+      Panel_Elements.Box_Bottom (23, P, Bytes_Out);
 
    end To_Physical;
 
