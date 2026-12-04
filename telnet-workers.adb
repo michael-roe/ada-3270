@@ -2,6 +2,7 @@ with Ada.Text_IO; use Ada.Text_IO;
 with Ada.Wide_Text_IO;
 with Ada.Text_IO.Text_Streams;
 with Ada.Wide_Text_IO.Text_Streams;
+with Ada.Integer_Text_IO;
 with Ada.Containers;
 with Ada.Streams;
 with Ada.Exceptions;
@@ -293,9 +294,9 @@ package body Telnet.Workers is
          Got_Reply := False;
          while not Got_Reply loop
             RX.Dequeue (C);
-            --  Put ("[");
-            --  Put (Buffer.Byte'Image (C));
-            --  Put ("]");
+            --  Ada.Text_IO.Put ("[");
+            --  Byte_Text_IO.Put (C);
+            --  Ada.Text_IO.Put ("]");
             case S is
                when Data =>
                   if C = Telnet.Protocol.IAC then
@@ -373,10 +374,16 @@ package body Telnet.Workers is
                   S := Data;
                   Got_Reply := True;
                when Wont =>
+                  Ada.Text_IO.Put ("[");
+                  Byte_Text_IO.Put (C);
+                  Ada.Text_IO.Put ("]");
                   Telnet.Negotiation.Wont (C, DD);
                   S := Data;
                   Got_Reply := True;
                when Dont =>
+                  Ada.Text_IO.Put ("[");
+                  Byte_Text_IO.Put (C);
+                  Ada.Text_IO.Put ("]");
                   Telnet.Negotiation.Dont (C, WW);
                   S := Data;
                   Got_Reply := True;
@@ -403,10 +410,10 @@ package body Telnet.Workers is
                      --  Put ("]");
                      S := Opt;
                   elsif C = Telnet.Protocol.SE then
-                     --  Put ("[SE]");
-                     --  Put ("[Length = ");
-                     --  Put (Option_In.Length'Image);
-                     --  Put ("]");
+                     --  Ada.Text_IO.Put ("[SE]");
+                     --  Ada.Text_IO.Put ("[Length = ");
+                     --  Ada.Integer_Text_IO.Put (Integer (Option_In.Length));
+                     --  Ada.Text_IO.Put ("]");
                      if Option_In.Length >= 2 then
                         if Option_In.Element (Option_In.First_Index) =
                            Telnet.Options.New_Environ
