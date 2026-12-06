@@ -8,7 +8,8 @@ package body My_Fuzzers is
 
    Fuzzer_1 : aliased IBM_3270.Input_Stream.Fuzzers.Input_Stream_Fuzzer;
 
-   Fuzzer_2 : aliased IBM_3270.Structured_Field_Parser.Fuzzers.Structured_Field_Fuzzer;
+   Fuzzer_2 : aliased
+      IBM_3270.Structured_Field_Parser.Fuzzers.Structured_Field_Fuzzer;
 
    function Suite return AUnit.Test_Suites.Access_Test_Suite is
    begin
