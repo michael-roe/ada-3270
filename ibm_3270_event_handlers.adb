@@ -66,7 +66,7 @@ package body IBM_3270_Event_Handlers is
             Bytes_Out.Append (Screen_Message (J));
          end loop;
 
-         V.Current.To_Physical (Bytes_Out, P);
+         V.Current.To_Physical (Bytes_Out, V.Code_Page);
       end if;
 
       Go_Ahead := True;
@@ -84,7 +84,7 @@ package body IBM_3270_Event_Handlers is
 
          V.Current := Login_Screen'Access;
 
-         V.Current.To_Physical (Bytes_Out, P);
+         V.Current.To_Physical (Bytes_Out, V.Code_Page);
 
          Go_Ahead := True;
 
@@ -108,7 +108,7 @@ package body IBM_3270_Event_Handlers is
 
       begin
 
-         V.Current.From_Physical (Bytes_In, P);
+         V.Current.From_Physical (Bytes_In, V.Code_Page);
 
       exception
 
@@ -217,6 +217,10 @@ package body IBM_3270_Event_Handlers is
 
    end Break;
 
+   --  Default code page
+
+   P500 : aliased Code_Page_500.Page_500;
+
    procedure Initialize (V : in out IBM_3270_Handler) is
       L : Lines.Bounded_Wide_String;
    begin
@@ -226,6 +230,7 @@ package body IBM_3270_Event_Handlers is
       V.JSONable := Main_Menu'Access;
       V.Outputable := Intent_Input'Access;
       V.State := Query_Terminal;
+      V.Code_Page := P500'Access;
 
       Lines.Set_Bounded_Wide_String (L, "Login");
       Login_Screen.Set_Title (L);
@@ -327,8 +332,6 @@ package body IBM_3270_Event_Handlers is
    end Set_RX_TX;
 
    P037 : aliased Code_Page_037.Page_037;
-
-   P500 : aliased Code_Page_500.Page_500;
 
    P870 : aliased Code_Page_870.Page_870;
 
