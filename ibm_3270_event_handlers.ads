@@ -30,6 +30,7 @@ package IBM_3270_Event_Handlers is
       Outputable : Outputable_Views.Outputable_Access;
       RX2      : access Buffer_Queues.Queue;
       TX2      : access Buffer_Queues.Queue;
+      Code_Page : Code_Pages.Code_Page_Access;
    end record;
 
    procedure To_Physical (

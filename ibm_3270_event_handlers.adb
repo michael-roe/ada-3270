@@ -21,6 +21,13 @@ with IBM_3270.Structured_Field_Parser;
 with Lines;
 with Line_Vectors;
 with View_Text_IO;
+with Code_Page_037;
+with Code_Page_500;
+with Code_Page_870;
+with Code_Page_875;
+with Code_Page_880;
+with Code_Page_924;
+with Code_Page_1025;
 
 package body IBM_3270_Event_Handlers is
 
@@ -319,6 +326,20 @@ package body IBM_3270_Event_Handlers is
 
    end Set_RX_TX;
 
+   P037 : aliased Code_Page_037.Page_037;
+
+   P500 : aliased Code_Page_500.Page_500;
+
+   P870 : aliased Code_Page_870.Page_870;
+
+   P875 : aliased Code_Page_875.Page_875;
+
+   P880 : aliased Code_Page_880.Page_880;
+
+   P924 : aliased Code_Page_924.Page_924;
+
+   P1025 : aliased Code_Page_1025.Page_1025;
+
    procedure Update_Code_Page (
      D : in out IBM_3270_Handler;
      Code_Page : Integer) is
@@ -327,6 +348,24 @@ package body IBM_3270_Event_Handlers is
       Ada.Text_IO.Put ("Code_Page = ");
       Ada.Integer_Text_IO.Put (Code_Page);
       Ada.Text_IO.New_Line;
+
+      if Code_Page = 310 then
+         null;
+      elsif Code_Page = 37 then
+         D.Code_Page := P037'Access;
+      elsif Code_Page = 500 then
+         D.Code_Page := P500'Access;
+      elsif Code_Page = 870 then
+         D.Code_Page := P870'Access;
+      elsif Code_Page = 875 then
+         D.Code_Page := P875'Access;
+      elsif Code_Page = 880 then
+         D.Code_Page := P880'Access;
+      elsif Code_Page = 924 then
+         D.Code_Page := P924'Access;
+      elsif Code_Page = 1025 then
+         D.Code_Page := P1025'Access;
+      end if;
 
    end Update_Code_Page;
 
