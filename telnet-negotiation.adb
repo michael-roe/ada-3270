@@ -28,12 +28,11 @@ package body Telnet.Negotiation is
       Option : Buffer.Byte;
    end record;
 
-   type Wanted_Index_Type is new Integer range 1 .. 9;
+   type Wanted_Index_Type is new Integer range 1 .. 8;
 
    Wanted_Options : array (Wanted_Index_Type) of Wanted_Option :=
    (
       (Request, Telnet.Options.Terminal_Type),
-      (Request, Telnet.Options.New_Environ),
       (Request, Telnet.Options.Transmit_Binary),
       (Offer,   Telnet.Options.Transmit_Binary),
       (Request, Telnet.Options.End_Of_Record),
@@ -356,6 +355,13 @@ package body Telnet.Negotiation is
       Option := Wanted_Options (Wanted_Index).Option;
 
    end Next_Option;
+
+   procedure Refused (Option : Buffer.Byte) is
+   begin
+
+      null;
+
+   end Refused;
 
 begin
 

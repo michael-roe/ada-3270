@@ -58,4 +58,6 @@ package Telnet.Negotiation is
       (Direction : out Request_Offer;
        Option    : out Buffer.Byte);
 
+   procedure Refused (Option : Buffer.Byte);
+
 end Telnet.Negotiation;

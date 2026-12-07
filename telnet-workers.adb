@@ -200,12 +200,14 @@ package body Telnet.Workers is
                end case;
             when Done =>
                --  Ada.Text_IO.Put_Line ("Negotiation done");
-               if not Environ_Sent then
-                  for J in Environ_Message'Range loop
-                     TX.Enqueue (Environ_Message (J));
-                  end loop;
-                  Environ_Sent := True;
-               elsif not Terminal_Sent then
+               --
+               --  if not Environ_Sent then
+               --     for J in Environ_Message'Range loop
+               --        TX.Enqueue (Environ_Message (J));
+               --     end loop;
+               --     Environ_Sent := True;
+               --
+               if not Terminal_Sent then
                   for J in Terminal_Message'Range loop
                      TX.Enqueue (Terminal_Message (J));
                   end loop;
