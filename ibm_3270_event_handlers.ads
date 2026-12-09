@@ -60,6 +60,10 @@ package IBM_3270_Event_Handlers is
      D : in out IBM_3270_Handler;
      Code_Page : Integer);
 
+   procedure Update_Color (
+      D : in out IBM_3270_Handler;
+      Color : IBM_3270_Orders.Color);
+
    procedure Update_Highlighting (
       D : in out IBM_3270_Handler;
       Highlighting : IBM_3270_Orders.Highlighting);

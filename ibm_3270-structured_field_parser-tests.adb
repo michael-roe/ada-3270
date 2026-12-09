@@ -19,6 +19,10 @@ package body IBM_3270.Structured_Field_Parser.Tests is
      D : in out Test_Driver;
      Code_Page : Integer);
 
+   procedure Update_Color (
+      D : in out Test_Driver;
+      Color : IBM_3270_Orders.Color);
+
    procedure Update_Highlighting (
       D : in out Test_Driver;
       Highlighting : IBM_3270_Orders.Highlighting);
@@ -70,6 +74,15 @@ package body IBM_3270.Structured_Field_Parser.Tests is
 
    end Update_Code_Page;
 
+   procedure Update_Color (
+      D : in out Test_Driver;
+      Color : IBM_3270_Orders.Color) is
+   begin
+
+      D.Colors (Color) := True;
+
+   end Update_Color;
+
    procedure Update_Highlighting (
       D : in out Test_Driver;
       Highlighting : IBM_3270_Orders.Highlighting) is
@@ -110,7 +123,6 @@ package body IBM_3270.Structured_Field_Parser.Tests is
 
       for J in IBM_3270_Orders.Highlighting loop
          TD.Highlights (J) := False;
-         null;
       end loop;
 
       for J in IBM_3270_Orders.Reply_Mode loop
@@ -121,6 +133,9 @@ package body IBM_3270.Structured_Field_Parser.Tests is
 
       Assert (Has_Page_310, "Code Page 310 not reported");
       Assert (Has_Page_500, "Code Page 500 not reported");
+
+      Assert (TD.Colors (IBM_3270_Orders.Blue),
+         "Color Blue not supported");
 
       Assert (TD.Reply_Modes (IBM_3270_Orders.Field_Mode),
          "Field Mode not supported");

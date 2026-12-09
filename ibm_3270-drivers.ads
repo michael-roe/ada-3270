@@ -8,6 +8,10 @@ package IBM_3270.Drivers is
      D : in out Driver;
      Code_Page : Integer) is abstract;
 
+   procedure Update_Color (
+      D : in out Driver;
+      Color : IBM_3270_Orders.Color) is abstract;
+
    procedure Update_Highlighting (
       D : in out Driver;
       Highlighting : IBM_3270_Orders.Highlighting) is abstract;

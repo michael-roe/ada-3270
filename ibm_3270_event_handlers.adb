@@ -122,7 +122,7 @@ package body IBM_3270_Event_Handlers is
       AID := V.Current.Get_AID;
 
       if AID = IBM_3270.AID_SF then
-         Ada.Text_IO.Put_Line ("Structured Field");
+         --  Ada.Text_IO.Put_Line ("Structured Field");
          IBM_3270.Structured_Field_Parser.Parse (V, Bytes_In);
          if V.State = Query_Terminal then
             V.State := Login_Panel;
@@ -375,6 +375,15 @@ package body IBM_3270_Event_Handlers is
       end if;
 
    end Update_Code_Page;
+
+   procedure Update_Color (
+      D : in out IBM_3270_Handler;
+      Color : IBM_3270_Orders.Color) is
+   begin
+
+      D.Colors (Color) := True;
+
+   end Update_Color;
 
    procedure Update_Highlighting (
       D : in out IBM_3270_Handler;

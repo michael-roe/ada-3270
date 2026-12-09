@@ -15,6 +15,10 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
      D : in out Test_Driver;
      Code_Page : Integer);
 
+   procedure Update_Color (
+      D : in out Test_Driver;
+      Color : IBM_3270_Orders.Color);
+
    procedure Update_Highlighting (
       D : in out Test_Driver;
       Highlighting : IBM_3270_Orders.Highlighting);
@@ -31,6 +35,15 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
       null;
 
    end Update_Code_Page;
+
+   procedure Update_Color (
+      D : in out Test_Driver;
+      Color : IBM_3270_Orders.Color) is
+   begin
+
+      null;
+
+   end Update_Color;
 
    procedure Update_Highlighting (
       D : in out Test_Driver;

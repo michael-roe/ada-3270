@@ -10,6 +10,12 @@ package body IBM_3270.Structured_Field_Parser is
       Index : Natural;
       Length : Natural);
 
+   procedure Parse_Colors (
+      D : in out IBM_3270.Drivers.Driver'Class;
+      Bytes_In : Byte_Vectors.Vector;
+      Index : Natural;
+      Length : Natural);
+
    procedure Parse_Highlighting (
       D : in out IBM_3270.Drivers.Driver'Class;
       Bytes_In : Byte_Vectors.Vector;
@@ -51,6 +57,52 @@ package body IBM_3270.Structured_Field_Parser is
       end if;
 
    end Parse_Character_Set;
+
+   procedure Parse_Colors (
+      D : in out IBM_3270.Drivers.Driver'Class;
+      Bytes_In : Byte_Vectors.Vector;
+      Index : Natural;
+      Length : Natural) is
+      Descriptors : Natural;
+      B : Buffer.Byte;
+   begin
+
+      if Length < 6 then
+         return;
+      end if;
+
+      Descriptors := Natural (Bytes_In.Element (Index + 5));
+
+      if Length < 2 * Descriptors + 6 then
+         return;
+      end if;
+
+      for J in 0 .. Descriptors - 1 loop
+         if Bytes_In.Element (Index + 2 * J + 6) /= 0 then
+            B := Bytes_In.Element (Index + 2 * J + 7);
+            case B is
+               when IBM_3270.Color_Blue =>
+                  D.Update_Color (IBM_3270_Orders.Blue);
+               when IBM_3270.Color_Red =>
+                  D.Update_Color (IBM_3270_Orders.Red);
+               when IBM_3270.Color_Magenta =>
+                  D.Update_Color (IBM_3270_Orders.Magenta);
+               when IBM_3270.Color_Green =>
+                  D.Update_Color (IBM_3270_Orders.Green);
+               when IBM_3270.Color_Cyan =>
+                  D.Update_Color (IBM_3270_Orders.Cyan);
+               when IBM_3270.Color_Yellow =>
+                  D.Update_Color (IBM_3270_Orders.Yellow);
+               when 16#F7# =>
+                  D.Update_Color (IBM_3270_Orders.Neutral_Foreground);
+               when others =>
+                  null;
+            end case;
+         end if;
+
+      end loop;
+
+   end Parse_Colors;
 
    procedure Parse_Highlighting (
       D : in out IBM_3270.Drivers.Driver'Class;
@@ -136,6 +188,8 @@ package body IBM_3270.Structured_Field_Parser is
             if Bytes_In.Element (Index + 2) = 16#81# then
                if Bytes_In.Element (Index + 3) = 16#85# then
                   Parse_Character_Set (D, Bytes_In, Index, Length);
+               elsif Bytes_In.Element (Index + 3) = 16#86# then
+                  Parse_Colors (D, Bytes_In, Index, Length);
                elsif Bytes_In.Element (Index + 3) = 16#87# then
                   Parse_Highlighting (D, Bytes_In, Index, Length);
                elsif Bytes_In.Element (Index + 3) = 16#88# then
