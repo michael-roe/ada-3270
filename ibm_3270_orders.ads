@@ -9,11 +9,17 @@ package IBM_3270_Orders is
       Blink_Highlighted, Reverse_Video_Highlighted, Underscore_Highlighted,
       Intensity_Highlighted);
 
+   type Highlighting_Array is array (Highlighting) of Boolean;
+
    type Color is (Default_Color, Neutral_Background,
       Blue, Red, Magenta, Green, Cyan, Yellow,
       Neutral_Foreground);
 
+   type Color_Array is array (Color) of Boolean;
+
    type Reply_Mode is (Field_Mode, Extended_Mode, Character_Mode);
+
+   type Reply_Mode_Array is array (Reply_Mode) of Boolean;
 
    procedure Append_Buffer_Address (V : in out Byte_Vectors.Vector;
       X : Integer;

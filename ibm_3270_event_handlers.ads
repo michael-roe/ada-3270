@@ -23,14 +23,17 @@ package IBM_3270_Event_Handlers is
 
    type IBM_3270_Handler is new Telnet.Event_Handlers.Handler and
      IBM_3270.Drivers.Driver with record
-      State    : Panel_Type := Null_Panel;
-      Current  : Views.View_Access;
-      Pageable : Pageable_Views.Pageable_Access;
-      JSONable : JSON_Views.JSON_Access;
-      Outputable : Outputable_Views.Outputable_Access;
-      RX2      : access Buffer_Queues.Queue;
-      TX2      : access Buffer_Queues.Queue;
-      Code_Page : Code_Pages.Code_Page_Access;
+      State       : Panel_Type := Null_Panel;
+      Current     : Views.View_Access;
+      Pageable    : Pageable_Views.Pageable_Access;
+      JSONable    : JSON_Views.JSON_Access;
+      Outputable  : Outputable_Views.Outputable_Access;
+      RX2         : access Buffer_Queues.Queue;
+      TX2         : access Buffer_Queues.Queue;
+      Code_Page   : Code_Pages.Code_Page_Access;
+      Reply_Modes : IBM_3270_Orders.Reply_Mode_Array;
+      Colors      : IBM_3270_Orders.Color_Array;
+      Highlights  : IBM_3270_Orders.Highlighting_Array;
    end record;
 
    procedure To_Physical (

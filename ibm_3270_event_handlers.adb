@@ -232,6 +232,10 @@ package body IBM_3270_Event_Handlers is
       V.State := Query_Terminal;
       V.Code_Page := P500'Access;
 
+      for J in IBM_3270_Orders.Reply_Mode loop
+         V.Reply_Modes (J) := False;
+      end loop;
+
       Lines.Set_Bounded_Wide_String (L, "Login");
       Login_Screen.Set_Title (L);
 
@@ -348,9 +352,9 @@ package body IBM_3270_Event_Handlers is
      Code_Page : Integer) is
    begin
 
-      Ada.Text_IO.Put ("Code_Page = ");
-      Ada.Integer_Text_IO.Put (Code_Page);
-      Ada.Text_IO.New_Line;
+      --  Ada.Text_IO.Put ("Code_Page = ");
+      --  Ada.Integer_Text_IO.Put (Code_Page);
+      --  Ada.Text_IO.New_Line;
 
       if Code_Page = 310 then
          null;
@@ -377,7 +381,7 @@ package body IBM_3270_Event_Handlers is
       Highlighting : IBM_3270_Orders.Highlighting) is
    begin
 
-      null;
+      D.Highlights (Highlighting) := True;
 
    end Update_Highlighting;
 
@@ -386,7 +390,7 @@ package body IBM_3270_Event_Handlers is
       Reply_Mode : IBM_3270_Orders.Reply_Mode) is
    begin
 
-      null;
+      D.Reply_Modes (Reply_Mode) := True;
 
    end Update_Reply_Mode;
 

@@ -9,7 +9,11 @@ with IBM_3270.Drivers;
 
 package body IBM_3270.Structured_Field_Parser.Tests is
 
-   type Test_Driver is new IBM_3270.Drivers.Driver with null record;
+   type Test_Driver is new IBM_3270.Drivers.Driver with record
+      Highlights  : IBM_3270_Orders.Highlighting_Array;
+      Colors      : IBM_3270_Orders.Color_Array;
+      Reply_Modes : IBM_3270_Orders.Reply_Mode_Array;
+   end record;
 
    procedure Update_Code_Page (
      D : in out Test_Driver;
@@ -53,8 +57,6 @@ package body IBM_3270.Structured_Field_Parser.Tests is
 
    Has_Page_310 : Boolean;
 
-   Supported_Reply_Modes : array (IBM_3270_Orders.Reply_Mode) of Boolean;
-
    procedure Update_Code_Page (
       D : in out Test_Driver;
       Code_Page : Integer) is
@@ -73,7 +75,10 @@ package body IBM_3270.Structured_Field_Parser.Tests is
       Highlighting : IBM_3270_Orders.Highlighting) is
    begin
 
-      Ada.Text_IO.Put_Line (IBM_3270_Orders.Highlighting'Image (Highlighting));
+      --  Ada.Text_IO.Put_Line (
+      --     IBM_3270_Orders.Highlighting'Image (Highlighting));
+
+      D.Highlights (Highlighting) := True;
 
    end Update_Highlighting;
 
@@ -82,7 +87,7 @@ package body IBM_3270.Structured_Field_Parser.Tests is
       Reply_Mode : IBM_3270_Orders.Reply_Mode) is
    begin
 
-      Supported_Reply_Modes (Reply_Mode) := True;
+      D.Reply_Modes (Reply_Mode) := True;
 
    end Update_Reply_Mode;
 
@@ -99,8 +104,17 @@ package body IBM_3270.Structured_Field_Parser.Tests is
       Has_Page_310 := False;
       Has_Page_500 := False;
 
+      for J in IBM_3270_Orders.Color loop
+         TD.Colors (J) := False;
+      end loop;
+
+      for J in IBM_3270_Orders.Highlighting loop
+         TD.Highlights (J) := False;
+         null;
+      end loop;
+
       for J in IBM_3270_Orders.Reply_Mode loop
-         Supported_Reply_Modes (J) := False;
+         TD.Reply_Modes (J) := False;
       end loop;
 
       IBM_3270.Structured_Field_Parser.Parse (TD, Bytes_In);
@@ -108,11 +122,11 @@ package body IBM_3270.Structured_Field_Parser.Tests is
       Assert (Has_Page_310, "Code Page 310 not reported");
       Assert (Has_Page_500, "Code Page 500 not reported");
 
-      Assert (Supported_Reply_Modes (IBM_3270_Orders.Field_Mode),
+      Assert (TD.Reply_Modes (IBM_3270_Orders.Field_Mode),
          "Field Mode not supported");
-      Assert (Supported_Reply_Modes (IBM_3270_Orders.Extended_Mode),
+      Assert (TD.Reply_Modes (IBM_3270_Orders.Extended_Mode),
          "Extended Mode not supported");
-      Assert (Supported_Reply_Modes (IBM_3270_Orders.Character_Mode),
+      Assert (TD.Reply_Modes (IBM_3270_Orders.Character_Mode),
          "Character Mode not supported");
 
    end Test_Code_Page;
