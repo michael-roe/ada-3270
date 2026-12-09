@@ -141,13 +141,22 @@ package body IBM_3270.Input_Stream is
                      if Bytes_In.Element (Index + 1) =
                         IBM_3270.Attribute_Highlight
                      then
-                        if Bytes_In.Element (Index + 2) =
-                           IBM_3270.Highlight_Underscore
-                        then
-                           Underscored := True;
-                        else
-                           Underscored := False;
-                        end if;
+                        case Bytes_In.Element (Index + 2) is
+                           when 0 =>
+                              --  Ada.Text_IO.Put_Line ("Default Highlighting");
+                              Underscored := False;
+                           when 16#f0# =>
+                              --  Ada.Text_IO.Put_Line ("No Highlighting");
+                              Underscored := False;
+                           when IBM_3270.Highlight_Reverse_Video =>
+                              --  Ada.Text_IO.Put_Line ("Reverse Video");
+                              Underscored := False;
+                           when IBM_3270.Highlight_Underscore =>
+                              --  Ada.Text_IO.Put_Line ("Underscore");
+                              Underscored := True;
+                           when others =>
+                              Underscored := False;
+                        end case;
                      end if;
                      To_Do := To_Do - 3;
                      Index := Index + 3;

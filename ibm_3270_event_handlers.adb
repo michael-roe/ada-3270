@@ -61,15 +61,24 @@ package body IBM_3270_Event_Handlers is
       if V.State = Query_Terminal then
          Bytes_Out.Append (IBM_3270.IBM_Write_Structured);
          IBM_3270.Structured_Fields.Read_Partition_Query (Bytes_Out);
+         Go_Ahead := True;
+      elsif V.State = Set_Reply_Mode then
+         --  Ada.Text_IO.Put_Line ("Set_Reply_Mode");
+         Bytes_Out.Append (IBM_3270.IBM_Write_Structured);
+         IBM_3270.Structured_Fields.Set_Reply_Mode (
+            Bytes_Out,
+            IBM_3270_Orders.Character_Mode,
+            Enable_Highlight => True);
+         V.State := Login_Panel;
+         Go_Ahead := False;
       else
          for J in Screen_Message'Range loop
             Bytes_Out.Append (Screen_Message (J));
          end loop;
 
          V.Current.To_Physical (Bytes_Out, V.Code_Page);
+         Go_Ahead := True;
       end if;
-
-      Go_Ahead := True;
 
    exception
 
@@ -125,7 +134,7 @@ package body IBM_3270_Event_Handlers is
          --  Ada.Text_IO.Put_Line ("Structured Field");
          IBM_3270.Structured_Field_Parser.Parse (V, Bytes_In);
          if V.State = Query_Terminal then
-            V.State := Login_Panel;
+            V.State := Set_Reply_Mode;
          end if;
       elsif AID = IBM_3270.AID_PF7 then
          V.Pageable.Prev_Page;
