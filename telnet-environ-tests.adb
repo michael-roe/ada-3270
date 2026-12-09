@@ -7,6 +7,27 @@ use type Telnet_Strings.Bounded_String;
 
 package body Telnet.Environ.Tests is
 
+   procedure Debug (
+        N : Telnet_Strings.Bounded_String;
+        V : Telnet_Strings.Bounded_String;
+        User_Variable : Boolean);
+
+   procedure Callback_Undef (
+      N : Telnet_Strings.Bounded_String;
+      User_Variable : Boolean);
+
+   procedure Append_Header (Bytes_In : in out Byte_Vectors.Vector);
+
+   procedure Append_User_Variable (
+      Bytes_In : in out Byte_Vectors.Vector;
+      Name : String;
+      Value : String);
+
+   procedure Append_System_Variable (
+      Bytes_In : in out Byte_Vectors.Vector;
+      Name : String;
+      Value : String);
+
    Example_Option : array (Integer range 1 .. 15) of Buffer.Byte := (
       16#27#, 16#0#, 16#3#, 16#43#,
       16#4F#, 16#44#, 16#45#, 16#50#,
