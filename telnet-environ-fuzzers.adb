@@ -11,6 +11,15 @@ package body Telnet.Environ.Fuzzers is
    procedure Callback (
       N : Telnet_Strings.Bounded_String;
       V : Telnet_Strings.Bounded_String;
+      User_Variable : Boolean);
+
+   procedure Callback_Undef (
+      N : Telnet_Strings.Bounded_String;
+      User_Variable : Boolean);
+
+   procedure Callback (
+      N : Telnet_Strings.Bounded_String;
+      V : Telnet_Strings.Bounded_String;
       User_Variable : Boolean) is
    begin
 
