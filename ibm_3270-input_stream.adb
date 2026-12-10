@@ -26,7 +26,7 @@ package body IBM_3270.Input_Stream is
       Y : Natural;
       First_Field : Boolean;
       Attribute_Count : Natural;
-      Underscored : Boolean;
+      Highlight_Mode : IBM_3270_Orders.Highlighting;
       C : Wide_Character;
    begin
       To_Do := Bytes_In.Last_Index - Bytes_In.First_Index + 1;
@@ -73,7 +73,8 @@ package body IBM_3270.Input_Stream is
                         Bytes_In.Element (Index + 2),
                         X,
                         Y);
-                     Underscored := False;
+                     Highlight_Mode :=
+                        IBM_3270_Orders.Default_Highlighted;
                      To_Do := To_Do - 3;
                      Index := Index + 3;
                      First_Field := False;
@@ -144,18 +145,29 @@ package body IBM_3270.Input_Stream is
                         case Bytes_In.Element (Index + 2) is
                            when 0 =>
                               --  Ada.Text_IO.Put_Line ("Default Highlighting");
-                              Underscored := False;
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Default_Highlighted;
                            when 16#f0# =>
                               --  Ada.Text_IO.Put_Line ("No Highlighting");
-                              Underscored := False;
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Not_Highlighted;
+                           when IBM_3270.Highlight_Blink =>
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Blink_Highlighted;
                            when IBM_3270.Highlight_Reverse_Video =>
                               --  Ada.Text_IO.Put_Line ("Reverse Video");
-                              Underscored := False;
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Reverse_Video_Highlighted;
                            when IBM_3270.Highlight_Underscore =>
                               --  Ada.Text_IO.Put_Line ("Underscore");
-                              Underscored := True;
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Underscore_Highlighted;
+                           when IBM_3270.Highlight_Intensity =>
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Intensity_Highlighted;
                            when others =>
-                              Underscored := False;
+                              Highlight_Mode :=
+                                 IBM_3270_Orders.Not_Highlighted;
                         end case;
                      end if;
                      To_Do := To_Do - 3;

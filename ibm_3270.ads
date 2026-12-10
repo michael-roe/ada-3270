@@ -69,7 +69,9 @@ package IBM_3270 is
    Color_Cyan           : constant Buffer.Byte := 16#f5#;
    Color_Yellow         : constant Buffer.Byte := 16#f6#;
 
+   Highlight_Blink         : constant Buffer.Byte := 16#f1#;
    Highlight_Reverse_Video : constant Buffer.Byte := 16#f2#;
    Highlight_Underscore    : constant Buffer.Byte := 16#f4#;
+   Highlight_Intensity     : constant Buffer.Byte := 16#f8#;
 
 end IBM_3270;

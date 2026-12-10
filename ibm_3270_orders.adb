@@ -143,16 +143,16 @@ package body IBM_3270_Orders is
             null;
          when Blink_Highlighted =>
             V.Append (IBM_3270.Attribute_Highlight);
-            V.Append (16#F1#);
+            V.Append (IBM_3270.Highlight_Blink);
          when Reverse_Video_Highlighted =>
             V.Append (IBM_3270.Attribute_Highlight);
-            V.Append (16#F2#);
+            V.Append (IBM_3270.Highlight_Reverse_Video);
          when Underscore_Highlighted =>
             V.Append (IBM_3270.Attribute_Highlight);
-            V.Append (16#F4#);
+            V.Append (IBM_3270.Highlight_Underscore);
          when Intensity_Highlighted =>
             V.Append (IBM_3270.Attribute_Highlight);
-            V.Append (16#F8#);
+            V.Append (IBM_3270.Highlight_Intensity);
       end case;
 
    end Start_Field_Extended;
@@ -171,9 +171,9 @@ package body IBM_3270_Orders is
          when Blink_Highlighted =>
             V.Append (16#F1#);
          when Reverse_Video_Highlighted =>
-            V.Append (16#F2#);
+            V.Append (IBM_3270.Highlight_Reverse_Video);
          when Underscore_Highlighted =>
-            V.Append (16#F4#);
+            V.Append (IBM_3270.Highlight_Underscore);
          when Intensity_Highlighted =>
             V.Append (16#F8#);
       end case;
