@@ -55,6 +55,7 @@ package body Login_Views.Fuzzers is
       Bytes_In : Byte_Vectors.Vector;
       L : Lines.Bounded_Wide_String;
       Password : Lines.Bounded_Wide_String;
+      User_Id : Lines.Bounded_Wide_String;
       G : Random_Characters.Random_Latin_1.Generator;
    begin
 
@@ -72,6 +73,16 @@ package body Login_Views.Fuzzers is
 
       for J in 1 .. 200 loop
 
+         Lines.Set_Bounded_Wide_String (User_Id, "");
+
+         for K in 1 .. 8 loop
+            Lines.Append (
+               User_Id,
+               Random_Characters.Random_Latin_1.Random (G));
+         end loop;
+
+         Lines.Trim (User_Id, Ada.Strings.Right);
+
          Lines.Set_Bounded_Wide_String (Password, "");
 
          for K in 1 .. 6 loop
@@ -88,13 +99,16 @@ package body Login_Views.Fuzzers is
          IBM_3270_Orders.Set_Buffer_Address (Bytes_In,
             Cursor_X_1 + 1,
             Cursor_Y_1);
-         P500.Append (Bytes_In, "guest");
+         P500.Append (Bytes_In, Lines.To_Wide_String (User_Id));
          IBM_3270_Orders.Set_Buffer_Address (Bytes_In,
             Cursor_X_2 + 1,
             Cursor_Y_2);
          P500.Append (Bytes_In, Lines.To_Wide_String (Password));
 
          V.From_Physical (Bytes_In, P500'Access);
+
+         Assert (V.Get_User_Id = User_Id,
+            "Incorrect user_id");
 
          Assert (V.Get_Password = Password,
             "Incorrect password");
