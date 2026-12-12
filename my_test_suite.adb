@@ -22,6 +22,7 @@ with Login_Views.Tests;
 with Checkbox_Views.Tests;
 with Menu_Views.Tests;
 with Numbered_Menu_Views.Tests;
+with Random_Characters.Random_Latin_1.Tests;
 
 package body My_Test_Suite is
 
@@ -55,6 +56,7 @@ package body My_Test_Suite is
    Test_22 : aliased Menu_Views.Tests.Menu_View_Test;
    Test_23 : aliased Numbered_Menu_Views.Tests.Numbered_Menu_View_Test;
    Test_24 : aliased Code_Page_924.Tests.Code_Page_Test;
+   Test_25 : aliased Random_Characters.Random_Latin_1.Tests.Random_Test;
 
    function Suite return Access_Test_Suite is
    begin
@@ -83,6 +85,7 @@ package body My_Test_Suite is
       Add_Test (Result'Access, Test_22'Access);
       Add_Test (Result'Access, Test_23'Access);
       Add_Test (Result'Access, Test_24'Access);
+      Add_Test (Result'Access, Test_25'Access);
 
       return Result'Access;
 
