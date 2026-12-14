@@ -13,7 +13,7 @@ with IBM_3270_Orders;
 with IBM_3270.Output_Stream;
 with Code_Page_500;
 with Buffer; use type Buffer.Byte;
-with Random_Characters.Random_Latin_1;
+with Random_Characters.Random_Latin_1_Math;
 
 package body Login_Views.Fuzzers is
 
@@ -56,7 +56,7 @@ package body Login_Views.Fuzzers is
       L : Lines.Bounded_Wide_String;
       Password : Lines.Bounded_Wide_String;
       User_Id : Lines.Bounded_Wide_String;
-      G : Random_Characters.Random_Latin_1.Generator;
+      G : Random_Characters.Random_Latin_1_Math.Generator;
    begin
 
       Lines.Set_Bounded_Wide_String (L, "Login ");
@@ -69,7 +69,7 @@ package body Login_Views.Fuzzers is
 
       Assert (Field_Count = 2, "Field_Count should be 2");
 
-      Random_Characters.Random_Latin_1.Reset (G);
+      Random_Characters.Random_Latin_1_Math.Reset (G);
 
       for J in 1 .. 200 loop
 
@@ -78,7 +78,7 @@ package body Login_Views.Fuzzers is
          for K in 1 .. 8 loop
             Lines.Append (
                User_Id,
-               Random_Characters.Random_Latin_1.Random (G));
+               Random_Characters.Random_Latin_1_Math.Random (G));
          end loop;
 
          Lines.Trim (User_Id, Ada.Strings.Right);
@@ -88,7 +88,7 @@ package body Login_Views.Fuzzers is
          for K in 1 .. 6 loop
             Lines.Append (
                Password,
-               Random_Characters.Random_Latin_1.Random (G));
+               Random_Characters.Random_Latin_1_Math.Random (G));
          end loop;
 
          Lines.Trim (Password, Ada.Strings.Right);
