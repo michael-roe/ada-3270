@@ -16,7 +16,7 @@ package Random_Characters.Random_Latin_1_Math is
 
 private
 
-   subtype Random_Val is Buffer.Byte range 0 .. 195;
+   subtype Random_Val is Buffer.Byte range 0 .. 197;
 
    package R is new Ada.Numerics.Discrete_Random (
       Result_Subtype => Random_Val);
