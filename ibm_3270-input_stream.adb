@@ -60,6 +60,9 @@ package body IBM_3270.Input_Stream is
          Index := Index + 3;
 
          Lines.Set_Bounded_Wide_String (L, "");
+         for J in 1 .. Lines.Max_Length loop
+            H (J) := IBM_3270_Orders.Default_Highlighted;
+         end loop;
 
          while To_Do /= 0 loop
             case Bytes_In.Element (Index) is
@@ -68,6 +71,10 @@ package body IBM_3270.Input_Stream is
                      Lines.Trim (L, Ada.Strings.Right);
                      Views.Update_Field (V, X, Y, L, H);
                      Lines.Set_Bounded_Wide_String (L, "");
+                     for J in 1 .. Lines.Max_Length loop
+                        H (J) :=
+                           IBM_3270_Orders.Default_Highlighted;
+                     end loop;
                   end if;
                   if To_Do >= 3 then
                      IBM_3270_Orders.To_Buffer_Address (
@@ -146,11 +153,13 @@ package body IBM_3270.Input_Stream is
                      then
                         case Bytes_In.Element (Index + 2) is
                            when 0 =>
-                              --  Ada.Text_IO.Put_Line ("Default Highlighting");
+                              --  Ada.Text_IO.Put_Line
+                              --     ("Default Highlighting");
                               Highlight_Mode :=
                                  IBM_3270_Orders.Default_Highlighted;
                            when 16#f0# =>
-                              --  Ada.Text_IO.Put_Line ("No Highlighting");
+                              --  Ada.Text_IO.Put_Line
+                              --     ("No Highlighting");
                               Highlight_Mode :=
                                  IBM_3270_Orders.Not_Highlighted;
                            when IBM_3270.Highlight_Blink =>
