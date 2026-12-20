@@ -19,6 +19,7 @@ package IBM_3270.Input_Stream.Tests is
       Last_Y      : Natural := 0;
       First_Field : Lines.Bounded_Wide_String;
       Last_Field  : Lines.Bounded_Wide_String;
+      First_Highlights : Highlighted_Lines.Highlight_Array;
       Field_Count : Natural := 0;
       Alternate_Code_Page : Boolean := False;
    end record;

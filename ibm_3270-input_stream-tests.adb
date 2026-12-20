@@ -1,6 +1,7 @@
 with AUnit.Assertions; use AUnit.Assertions;
 with Ada.Text_IO;
 with Ada.Wide_Text_IO;
+with Ada.Integer_Text_IO;
 with Ada.Containers; use type Ada.Containers.Count_Type;
 with Unicode.Names.Latin_Extended_A;
 with Unicode.Names.Mathematical_Operators;
@@ -9,10 +10,12 @@ with Views;
 with Byte_Vectors;
 with IBM_3270;
 with IBM_3270_Orders;
+use type IBM_3270_Orders.Highlighting;
 with Code_Page_310;
 with Code_Page_500;
 with Code_Page_870;
 with Lines; use type Lines.Bounded_Wide_String;
+with Highlighted_Lines;
 
 package body IBM_3270.Input_Stream.Tests is
 
@@ -76,6 +79,7 @@ package body IBM_3270.Input_Stream.Tests is
       V.Field_Count := V.Field_Count + 1;
       if V.Field_Count = 1 then
          V.First_Field := L;
+         V.First_Highlights := H;
       end if;
 
    end Update_Field;
@@ -423,6 +427,20 @@ package body IBM_3270.Input_Stream.Tests is
       Lines.Set_Bounded_Wide_String (L, "Words can be highlighted.");
 
       Assert (V.Last_Field = L, "Highlighted field was decoded incorrectly");
+
+      Assert (V.First_Highlights (13) = IBM_3270_Orders.Default_Highlighted,
+         "Field had a highlight where default highlight was expected");
+
+      Assert (V.First_Highlights (14) =
+         IBM_3270_Orders.Underscore_Highlighted,
+         "Field had incorrect highlight");
+
+      Assert (V.First_Highlights (24) =
+         IBM_3270_Orders.Underscore_Highlighted,
+         "Field had incorrect highlight");
+
+      Assert (V.First_Highlights (25) = IBM_3270_Orders.Default_Highlighted,
+         "Field had a highlight where default highlight was expected");
 
    end Test_Highlighted;
 
