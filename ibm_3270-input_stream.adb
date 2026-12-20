@@ -28,6 +28,7 @@ package body IBM_3270.Input_Stream is
       First_Field : Boolean;
       Attribute_Count : Natural;
       Highlight_Mode : IBM_3270_Orders.Highlighting;
+      Foreground_Color : IBM_3270_Orders.Color;
       H : Highlighted_Lines.Highlight_Array;
       C : Wide_Character;
    begin
@@ -84,6 +85,8 @@ package body IBM_3270.Input_Stream is
                         Y);
                      Highlight_Mode :=
                         IBM_3270_Orders.Default_Highlighted;
+                     Foreground_Color :=
+                        IBM_3270_Orders.Default_Color;
                      To_Do := To_Do - 3;
                      Index := Index + 3;
                      First_Field := False;
@@ -179,6 +182,35 @@ package body IBM_3270.Input_Stream is
                            when others =>
                               Highlight_Mode :=
                                  IBM_3270_Orders.Not_Highlighted;
+                        end case;
+                     elsif Bytes_In.Element (Index + 1) =
+                        IBM_3270.Attribute_Foreground_Color
+                     then
+                        case Bytes_In.Element (Index + 2) is
+                           when 0 =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Default_Color;
+                           when IBM_3270.Color_Blue =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Blue;
+                           when IBM_3270.Color_Red =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Red;
+                           when IBM_3270.Color_Magenta =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Magenta;
+                           when IBM_3270.Color_Green =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Green;
+                           when IBM_3270.Color_Cyan =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Cyan;
+                           when IBM_3270.Color_Yellow =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Yellow;
+                           when others =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Neutral_Foreground;
                         end case;
                      end if;
                      To_Do := To_Do - 3;
