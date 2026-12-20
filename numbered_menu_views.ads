@@ -5,6 +5,7 @@ with Paged_Views;
 with Code_Pages;
 with JSON_Views;
 with Lines;
+with Highlighted_Lines;
 
 package Numbered_Menu_Views is
 
@@ -36,7 +37,8 @@ package Numbered_Menu_Views is
       V : in out Numbered_Menu_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Numbered_Menu_View) return Buffer.Byte;
 

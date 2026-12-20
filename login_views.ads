@@ -3,6 +3,7 @@ with Byte_Vectors;
 with Code_Pages;
 with Views;
 with Lines;
+with Highlighted_Lines;
 
 package Login_Views is
 
@@ -31,7 +32,8 @@ package Login_Views is
       V : in out Login_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Login_View) return Buffer.Byte;
 

@@ -121,7 +121,8 @@ package body Login_Views is
       V : in out Login_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is
    begin
 
       --  Ada.Integer_Text_IO.Put (X);

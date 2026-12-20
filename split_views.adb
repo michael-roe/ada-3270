@@ -126,7 +126,8 @@ package body Split_Views is
       V : in out Split_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is
    begin
 
       if Y = 21 then

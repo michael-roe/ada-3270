@@ -4,6 +4,7 @@ with Code_Pages;
 with Paged_Views;
 with Lines;
 with Line_Vectors;
+with Highlighted_Lines;
 
 package Progress_Views is
 
@@ -32,7 +33,8 @@ package Progress_Views is
       V : in out Progress_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Progress_View) return Buffer.Byte;
 

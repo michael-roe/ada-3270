@@ -3,6 +3,7 @@ with Byte_Vectors;
 with Code_Pages;
 with Paged_Views;
 with Lines;
+with Highlighted_Lines;
 with Line_Vectors;
 
 package Text_Views is
@@ -32,7 +33,8 @@ package Text_Views is
       V : in out Text_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Text_View) return Buffer.Byte;
 

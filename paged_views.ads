@@ -2,6 +2,7 @@ with Buffer;
 with Code_Pages;
 with Views;
 with Lines;
+with Highlighted_Lines;
 with Byte_Vectors;
 with Pageable_Views;
 
@@ -28,7 +29,8 @@ package Paged_Views is
       V : in out Paged_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is abstract;
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is abstract;
 
    function Get_AID (V : Paged_View) return Buffer.Byte is abstract;
 

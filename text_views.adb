@@ -106,7 +106,8 @@ package body Text_Views is
       V : in out Text_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is
       Line_Number : Natural;
       Blank_Line : Lines.Bounded_Wide_String;
       Extra_Lines : Natural;

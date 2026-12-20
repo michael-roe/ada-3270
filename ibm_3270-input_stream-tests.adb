@@ -66,7 +66,8 @@ package body IBM_3270.Input_Stream.Tests is
       V : in out Test_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is
    begin
 
       V.Last_Field := L;

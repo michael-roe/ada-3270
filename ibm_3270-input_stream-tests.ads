@@ -4,6 +4,7 @@ with Buffer;
 with Code_Pages;
 with Views;
 with Lines;
+with Highlighted_Lines;
 
 package IBM_3270.Input_Stream.Tests is
 
@@ -54,7 +55,8 @@ package IBM_3270.Input_Stream.Tests is
       V : in out Test_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Test_View) return Buffer.Byte;
 

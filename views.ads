@@ -2,6 +2,7 @@ with Buffer;
 with Byte_Vectors;
 with Code_Pages;
 with Lines;
+with Highlighted_Lines;
 
 package Views is
 
@@ -30,7 +31,8 @@ package Views is
       V : in out View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is abstract;
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is abstract;
 
    function Get_AID (V : View) return Buffer.Byte is abstract;
 

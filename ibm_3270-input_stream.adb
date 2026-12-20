@@ -9,6 +9,7 @@ with IBM_3270_Orders;
 with Buffer;
 use type Buffer.Byte;
 with Lines;
+with Highlighted_Lines;
 with Views;
 
 package body IBM_3270.Input_Stream is
@@ -27,6 +28,7 @@ package body IBM_3270.Input_Stream is
       First_Field : Boolean;
       Attribute_Count : Natural;
       Highlight_Mode : IBM_3270_Orders.Highlighting;
+      H : Highlighted_Lines.Highlight_Array;
       C : Wide_Character;
    begin
       To_Do := Bytes_In.Last_Index - Bytes_In.First_Index + 1;
@@ -64,7 +66,7 @@ package body IBM_3270.Input_Stream is
                when IBM_3270.Set_Buffer_Address =>
                   if not First_Field then
                      Lines.Trim (L, Ada.Strings.Right);
-                     Views.Update_Field (V, X, Y, L);
+                     Views.Update_Field (V, X, Y, L, H);
                      Lines.Set_Bounded_Wide_String (L, "");
                   end if;
                   if To_Do >= 3 then
@@ -188,6 +190,7 @@ package body IBM_3270.Input_Stream is
                         L,
                         C,
                         Ada.Strings.Right);
+                     H (Lines.Length (L)) := Highlight_Mode;
                   end if;
                   To_Do := To_Do - 1;
                   Index := Index + 1;
@@ -195,7 +198,7 @@ package body IBM_3270.Input_Stream is
          end loop;
          if not First_Field then
             Lines.Trim (L, Ada.Strings.Right);
-            Views.Update_Field (V, X, Y, L);
+            Views.Update_Field (V, X, Y, L, H);
          end if;
       end if;
    end Parse;

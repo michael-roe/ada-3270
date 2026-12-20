@@ -3,6 +3,7 @@ with Byte_Vectors;
 with Code_Pages;
 with Views;
 with Lines;
+with Highlighted_Lines;
 
 package Checkbox_Views is
 
@@ -35,7 +36,8 @@ package Checkbox_Views is
       V : in out Checkbox_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Checkbox_View) return Buffer.Byte;
 

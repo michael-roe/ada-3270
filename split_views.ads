@@ -7,6 +7,7 @@ with Paged_Views;
 with Outputable_Views;
 with JSON_Views;
 with Lines;
+with Highlighted_Lines;
 with Line_Vectors;
 
 package Split_Views is
@@ -40,7 +41,8 @@ package Split_Views is
       V : in out Split_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Split_View) return Buffer.Byte;
 

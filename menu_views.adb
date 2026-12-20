@@ -136,7 +136,8 @@ package body Menu_Views is
       V : in out Menu_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String) is
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array) is
    begin
       null;
    end Update_Field;

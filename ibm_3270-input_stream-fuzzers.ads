@@ -1,6 +1,7 @@
 with AUnit; use AUnit;
 with AUnit.Test_Cases; use AUnit.Test_Cases;
 with Views;
+with Highlighted_Lines;
 
 package IBM_3270.Input_Stream.Fuzzers is
 
@@ -29,7 +30,8 @@ package IBM_3270.Input_Stream.Fuzzers is
       V : in out Test_View;
       X : Natural;
       Y : Natural;
-      L : Lines.Bounded_Wide_String);
+      L : Lines.Bounded_Wide_String;
+      H : Highlighted_Lines.Highlight_Array);
 
    function Get_AID (V : Test_View) return Buffer.Byte;
 
