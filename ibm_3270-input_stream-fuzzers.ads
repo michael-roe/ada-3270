@@ -47,4 +47,6 @@ package IBM_3270.Input_Stream.Fuzzers is
 
    procedure Fuzz_Parser (T : in out AUnit.Test_Cases.Test_Case'Class);
 
+   procedure Fuzz_Highlights (T : in out AUnit.Test_Cases.Test_Case'Class);
+
 end IBM_3270.Input_Stream.Fuzzers;

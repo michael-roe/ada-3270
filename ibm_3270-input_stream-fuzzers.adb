@@ -3,6 +3,9 @@ with Random_Bytes;
 with Byte_Vectors;
 with Random_Byte_Vectors;
 with Code_Page_500;
+with IBM_3270_Orders;
+with Random_Characters.Random_Latin_1;
+with Random_Highlighting;
 
 package body IBM_3270.Input_Stream.Fuzzers is
 
@@ -104,12 +107,48 @@ package body IBM_3270.Input_Stream.Fuzzers is
 
    end Fuzz_Parser;
 
+   procedure Fuzz_Highlights (T : in out AUnit.Test_Cases.Test_Case'Class) is
+      Bytes_In : Byte_Vectors.Vector;
+      V : Test_View;
+      Gen_C : Random_Characters.Random_Latin_1.Generator;
+      C : Wide_Character;
+      Gen_H : Random_Highlighting.Generator;
+      H : IBM_3270_Orders.Highlighting;
+   begin
+
+      for J in 1 .. 100 loop
+
+         Bytes_In.Clear;
+         Bytes_In.Append (IBM_3270.AID_Enter);
+         IBM_3270_Orders.Append_Buffer_Address (Bytes_In, 0, 0);
+         IBM_3270_Orders.Set_Buffer_Address (Bytes_In, 0, 0);
+
+         Random_Characters.Random_Latin_1.Reset (Gen_C);
+
+         Random_Highlighting.Reset (Gen_H);
+
+         for K in 1 .. 16 loop
+            H := Random_Highlighting.Random (Gen_H);
+            IBM_3270_Orders.Set_Highlighting (Bytes_In, H);
+            C := Random_Characters.Random_Latin_1.Random (Gen_C);
+            P500.Append (Bytes_In, "" & C);
+         end loop;
+
+         IBM_3270.Input_Stream.Parse (V, P500'Access, Bytes_In);
+
+      end loop;
+
+   end Fuzz_Highlights;
+
    procedure Register_Tests (T : in out Input_Stream_Fuzzer) is
       use AUnit.Test_Cases.Registration;
    begin
 
       Register_Routine (T, Fuzz_Parser'Access,
          "Fuzz_Parser");
+
+      Register_Routine (T, Fuzz_Highlights'Access,
+         "Fuzz_Highlights");
 
    end Register_Tests;
 
