@@ -5,7 +5,9 @@ with Highlighted_Lines;
 
 package IBM_3270.Input_Stream.Fuzzers is
 
-   type Test_View is new Views.View with null record;
+   type Test_View is new Views.View with record
+      Last_Highlights : Highlighted_Lines.Highlight_Array;
+   end record;
 
    procedure To_Physical (
       V : Test_View;

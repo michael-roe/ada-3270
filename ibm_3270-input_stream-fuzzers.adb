@@ -1,9 +1,11 @@
+with AUnit.Assertions; use AUnit.Assertions;
 with Ada.Text_IO;
 with Random_Bytes;
 with Byte_Vectors;
 with Random_Byte_Vectors;
 with Code_Page_500;
 with IBM_3270_Orders;
+use type IBM_3270_Orders.Highlighting;
 with Random_Characters.Random_Latin_1;
 with Random_Highlighting;
 
@@ -63,6 +65,8 @@ package body IBM_3270.Input_Stream.Fuzzers is
       H : Highlighted_Lines.Highlight_Array) is
    begin
 
+      V.Last_Highlights := H;
+
       --  V.Last_Field := L;
       --  V.Last_X := X;
       --  V.Last_Y := Y;
@@ -114,6 +118,7 @@ package body IBM_3270.Input_Stream.Fuzzers is
       C : Wide_Character;
       Gen_H : Random_Highlighting.Generator;
       H : IBM_3270_Orders.Highlighting;
+      HA : Highlighted_Lines.Highlight_Array;
    begin
 
       for J in 1 .. 100 loop
@@ -129,12 +134,18 @@ package body IBM_3270.Input_Stream.Fuzzers is
 
          for K in 1 .. 16 loop
             H := Random_Highlighting.Random (Gen_H);
+            HA (K) := H;
             IBM_3270_Orders.Set_Highlighting (Bytes_In, H);
             C := Random_Characters.Random_Latin_1.Random (Gen_C);
             P500.Append (Bytes_In, "" & C);
          end loop;
 
          IBM_3270.Input_Stream.Parse (V, P500'Access, Bytes_In);
+
+         for K in 1 .. 16 loop
+            Assert (V.Last_Highlights (K) = HA (K),
+               "Received highlight did not match");
+         end loop;
 
       end loop;
 
