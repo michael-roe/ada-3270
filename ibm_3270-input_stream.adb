@@ -190,6 +190,9 @@ package body IBM_3270.Input_Stream is
                            when 0 =>
                               Foreground_Color :=
                                  IBM_3270_Orders.Default_Color;
+                           when 16#f0# =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Neutral_Background;
                            when IBM_3270.Color_Blue =>
                               Foreground_Color :=
                                  IBM_3270_Orders.Blue;
@@ -208,6 +211,9 @@ package body IBM_3270.Input_Stream is
                            when IBM_3270.Color_Yellow =>
                               Foreground_Color :=
                                  IBM_3270_Orders.Yellow;
+                           when 16#f7# =>
+                              Foreground_Color :=
+                                 IBM_3270_Orders.Neutral_Foreground;
                            when others =>
                               Foreground_Color :=
                                  IBM_3270_Orders.Neutral_Foreground;

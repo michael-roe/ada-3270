@@ -189,6 +189,8 @@ package body IBM_3270_Orders is
       case (Foreground_Color) is
          when Default_Color =>
             V.Append (0);
+         when Neutral_Background =>
+            V.Append (16#f0#);
          when Blue =>
             V.Append (IBM_3270.Color_Blue);
          when Red =>
