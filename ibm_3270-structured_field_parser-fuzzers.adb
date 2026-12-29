@@ -12,8 +12,9 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
    type Test_Driver is new IBM_3270.Drivers.Driver with null record;
 
    procedure Update_Code_Page (
-     D : in out Test_Driver;
-     Code_Page : Integer);
+     D         : in out Test_Driver;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte);
 
    procedure Update_Color (
       D : in out Test_Driver;
@@ -28,8 +29,9 @@ package body IBM_3270.Structured_Field_Parser.Fuzzers is
       Reply_Mode : IBM_3270_Orders.Reply_Mode);
 
    procedure Update_Code_Page (
-     D : in out Test_Driver;
-     Code_Page : Integer) is
+     D         : in out Test_Driver;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte) is
    begin
 
       null;
