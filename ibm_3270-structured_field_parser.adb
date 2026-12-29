@@ -36,14 +36,43 @@ package body IBM_3270.Structured_Field_Parser is
       Header_Length : Natural;
       Descriptor_Length : Natural;
       Descriptor_Count : Natural;
+      CGCS_Offset : Natural;
       Code_Page : Natural;
       Local_Id : Buffer.Byte;
+      Multi_Size : Boolean;
+      Double_Byte : Boolean;
+      Has_CCSID : Boolean;
    begin
 
       Header_Length := 13;
       Descriptor_Length := 7;
+      CGCS_Offset := 3;
 
       if Length >= Header_Length then
+
+         Multi_Size := (Bytes_In.Element (Index + 4) and 8) /= 0;
+         if Multi_Size then
+            Descriptor_Length := Descriptor_Length + 2;
+            CGCS_Offset := CGCS_Offset + 2;
+         end if;
+
+         Double_Byte := (Bytes_In.Element (Index + 4) and 4) /= 0;
+         if Double_Byte then
+            Descriptor_Length := Descriptor_Length + 2;
+            CGCS_Offset := CGCS_Offset + 2;
+         end if;
+
+         Has_CCSID := (Bytes_In.Element (Index + 5) and 16) /= 0;
+         if Has_CCSID then
+            Descriptor_Length := Descriptor_Length + 2;
+         end if;
+
+         --  Ada.Text_IO.Put ("Descriptor_Length = ");
+         --  Ada.Integer_Text_IO.Put (Descriptor_Length);
+         --  Ada.Text_IO.New_Line;
+         --  Ada.Text_IO.Put ("CGCS_Offset = ");
+         --  Ada.Integer_Text_IO.Put (CGCS_Offset);
+         --  Ada.Text_IO.New_LIne;
 
          Descriptor_Count := (Length - Header_Length) / Descriptor_Length;
 
@@ -51,9 +80,11 @@ package body IBM_3270.Structured_Field_Parser is
             Local_Id := Bytes_In.Element (
                Index + Header_Length + J * Descriptor_Length + 2);
             Code_Page := 256 * Natural (Bytes_In.Element (
-               Index + Header_Length + J * Descriptor_Length + 5)) +
+               Index + Header_Length + J * Descriptor_Length +
+               CGCS_Offset + 2)) +
                Natural (Bytes_In.Element (
-                  Index + Header_Length + J * Descriptor_Length + 6));
+                  Index + Header_Length + J * Descriptor_Length +
+                  CGCS_Offset + 3));
             IBM_3270.Drivers.Update_Code_Page (D, Code_Page, Local_Id);
          end loop;
 
