@@ -1,3 +1,4 @@
+with Buffer;
 with IBM_3270_Orders;
 
 package IBM_3270.Drivers is
@@ -6,7 +7,8 @@ package IBM_3270.Drivers is
 
    procedure Update_Code_Page (
      D : in out Driver;
-     Code_Page : Integer) is abstract;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte) is abstract;
 
    procedure Update_Color (
       D : in out Driver;

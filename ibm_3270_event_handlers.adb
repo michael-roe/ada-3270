@@ -357,8 +357,9 @@ package body IBM_3270_Event_Handlers is
    P1025 : aliased Code_Page_1025.Page_1025;
 
    procedure Update_Code_Page (
-     D : in out IBM_3270_Handler;
-     Code_Page : Integer) is
+     D         : in out IBM_3270_Handler;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte) is
    begin
 
       --  Ada.Text_IO.Put ("Code_Page = ");

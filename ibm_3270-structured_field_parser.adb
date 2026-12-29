@@ -37,6 +37,7 @@ package body IBM_3270.Structured_Field_Parser is
       Descriptor_Length : Natural;
       Descriptor_Count : Natural;
       Code_Page : Natural;
+      Local_Id : Buffer.Byte;
    begin
 
       Header_Length := 13;
@@ -47,11 +48,13 @@ package body IBM_3270.Structured_Field_Parser is
          Descriptor_Count := (Length - Header_Length) / Descriptor_Length;
 
          for J in 0 .. Descriptor_Count - 1 loop
+            Local_Id := Bytes_In.Element (
+               Index + Header_Length + J * Descriptor_Length + 2);
             Code_Page := 256 * Natural (Bytes_In.Element (
                Index + Header_Length + J * Descriptor_Length + 5)) +
                Natural (Bytes_In.Element (
                   Index + Header_Length + J * Descriptor_Length + 6));
-            IBM_3270.Drivers.Update_Code_Page (D, Code_Page);
+            IBM_3270.Drivers.Update_Code_Page (D, Code_Page, Local_Id);
          end loop;
 
       end if;

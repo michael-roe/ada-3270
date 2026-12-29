@@ -16,8 +16,9 @@ package body IBM_3270.Structured_Field_Parser.Tests is
    end record;
 
    procedure Update_Code_Page (
-     D : in out Test_Driver;
-     Code_Page : Integer);
+     D         : in out Test_Driver;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte);
 
    procedure Update_Color (
       D : in out Test_Driver;
@@ -62,13 +63,14 @@ package body IBM_3270.Structured_Field_Parser.Tests is
    Has_Page_310 : Boolean;
 
    procedure Update_Code_Page (
-      D : in out Test_Driver;
-      Code_Page : Integer) is
+      D         : in out Test_Driver;
+      Code_Page : Integer;
+      Local_Id  : Buffer.Byte) is
    begin
 
-      if Code_Page = 310 then
+      if Local_Id = 16#F1# and Code_Page = 310 then
          Has_Page_310 := True;
-      elsif Code_Page = 500 then
+      elsif Local_Id = 0 and Code_Page = 500 then
          Has_Page_500 := True;
       end if;
 

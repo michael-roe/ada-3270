@@ -1,3 +1,4 @@
+with Buffer;
 with Byte_Vectors;
 with Buffer_Queues;
 with Telnet.Event_Handlers;
@@ -58,8 +59,9 @@ package IBM_3270_Event_Handlers is
       TX : access Buffer_Queues.Queue);
 
    procedure Update_Code_Page (
-     D : in out IBM_3270_Handler;
-     Code_Page : Integer);
+     D         : in out IBM_3270_Handler;
+     Code_Page : Integer;
+     Local_Id  : Buffer.Byte);
 
    procedure Update_Color (
       D : in out IBM_3270_Handler;
