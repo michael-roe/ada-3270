@@ -366,22 +366,22 @@ package body IBM_3270_Event_Handlers is
       --  Ada.Integer_Text_IO.Put (Code_Page);
       --  Ada.Text_IO.New_Line;
 
-      if Code_Page = 310 then
-         null;
-      elsif Code_Page = 37 then
-         D.Code_Page := P037'Access;
-      elsif Code_Page = 500 then
-         D.Code_Page := P500'Access;
-      elsif Code_Page = 870 then
-         D.Code_Page := P870'Access;
-      elsif Code_Page = 875 then
-         D.Code_Page := P875'Access;
-      elsif Code_Page = 880 then
-         D.Code_Page := P880'Access;
-      elsif Code_Page = 924 then
-         D.Code_Page := P924'Access;
-      elsif Code_Page = 1025 then
-         D.Code_Page := P1025'Access;
+      if Local_Id = 0 then
+         if Code_Page = 37 then
+            D.Code_Page := P037'Access;
+         elsif Code_Page = 500 then
+            D.Code_Page := P500'Access;
+         elsif Code_Page = 870 then
+            D.Code_Page := P870'Access;
+         elsif Code_Page = 875 then
+            D.Code_Page := P875'Access;
+         elsif Code_Page = 880 then
+            D.Code_Page := P880'Access;
+         elsif Code_Page = 924 then
+            D.Code_Page := P924'Access;
+         elsif Code_Page = 1025 then
+            D.Code_Page := P1025'Access;
+         end if;
       end if;
 
    end Update_Code_Page;
