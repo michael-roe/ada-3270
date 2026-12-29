@@ -240,6 +240,16 @@ package body IBM_3270_Orders is
 
    end Set_Background_Color;
 
+   procedure Set_Programmed_Symbols (V : in out Byte_Vectors.Vector;
+      Local_Id : Buffer.Byte) is
+   begin
+
+      V.Append (IBM_3270.Set_Attribute);
+      V.Append (IBM_3270.Attribute_Symbols);
+      V.Append (Local_Id);
+
+   end Set_Programmed_Symbols;
+
    function Unpack (B : Buffer.Byte) return Natural;
 
    function Unpack (B : Buffer.Byte) return Natural is

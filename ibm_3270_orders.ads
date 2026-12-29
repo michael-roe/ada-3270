@@ -88,6 +88,9 @@ package IBM_3270_Orders is
    procedure Set_Background_Color (V : in out Byte_Vectors.Vector;
       Background_Color : Color);
 
+   procedure Set_Programmed_Symbols (V : in out Byte_Vectors.Vector;
+      Local_Id : Buffer.Byte);
+
    procedure To_Buffer_Address (
       C1 : Buffer.Byte;
       C2 : Buffer.Byte;
