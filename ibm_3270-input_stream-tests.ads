@@ -181,6 +181,8 @@ package IBM_3270.Input_Stream.Tests is
    --  of a field highlighted.
    --
 
+   procedure Test_Symbols (T : in out Test_Cases.Test_Case'Class);
+
    procedure Register_Tests (T : in out Input_Stream_Test);
 
    function Name (T : Input_Stream_Test) return Message_String;

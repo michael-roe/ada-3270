@@ -444,6 +444,22 @@ package body IBM_3270.Input_Stream.Tests is
 
    end Test_Highlighted;
 
+   procedure Test_Symbols (T : in out Test_Cases.Test_Case'Class) is
+      V : Test_View;
+      Bytes_In : Byte_Vectors.Vector;
+      L : Lines.Bounded_Wide_String;
+   begin
+
+      Bytes_In.Append (IBM_3270.AID_Enter);
+      IBM_3270_Orders.Append_Buffer_Address (Bytes_In, 0, 0);
+      IBM_3270_Orders.Set_Buffer_Address (Bytes_In, 1, 2);
+      IBM_3270_Orders.Set_Programmed_Symbols (Bytes_In, 0);
+      P500.Append (Bytes_In, "Test");
+
+      V.From_Physical (Bytes_In, P500'Access);
+
+   end Test_Symbols;
+
    procedure Register_Tests (T : in out Input_Stream_Test) is
       use AUnit.Test_Cases.Registration;
    begin
@@ -492,6 +508,9 @@ package body IBM_3270.Input_Stream.Tests is
 
       Register_Routine (T, Test_Highlighted'Access,
          "Test_Highlighted");
+
+      Register_Routine (T, Test_Symbols'Access,
+         "Test_Symbols");
 
    end Register_Tests;
 

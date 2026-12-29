@@ -29,6 +29,7 @@ package body IBM_3270.Input_Stream is
       Attribute_Count : Natural;
       Highlight_Mode : IBM_3270_Orders.Highlighting;
       Foreground_Color : IBM_3270_Orders.Color;
+      Symbol_Set : Buffer.Byte;
       H : Highlighted_Lines.Highlight_Array;
       C : Wide_Character;
    begin
@@ -87,6 +88,7 @@ package body IBM_3270.Input_Stream is
                         IBM_3270_Orders.Default_Highlighted;
                      Foreground_Color :=
                         IBM_3270_Orders.Default_Color;
+                     Symbol_Set := 0;
                      To_Do := To_Do - 3;
                      Index := Index + 3;
                      First_Field := False;
@@ -218,6 +220,11 @@ package body IBM_3270.Input_Stream is
                               Foreground_Color :=
                                  IBM_3270_Orders.Neutral_Foreground;
                         end case;
+                     elsif Bytes_In.Element (Index + 1) =
+                        IBM_3270.Attribute_Symbols
+                     then
+                        Symbol_Set :=
+                           Bytes_In.Element (Index + 2);
                      end if;
                      To_Do := To_Do - 3;
                      Index := Index + 3;
