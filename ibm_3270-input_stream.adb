@@ -31,6 +31,7 @@ package body IBM_3270.Input_Stream is
       Foreground_Color : IBM_3270_Orders.Color;
       Symbol_Set : Buffer.Byte;
       H : Highlighted_Lines.Highlight_Array;
+      FG : Highlighted_Lines.Color_Array;
       C : Wide_Character;
    begin
       To_Do := Bytes_In.Last_Index - Bytes_In.First_Index + 1;
@@ -245,6 +246,7 @@ package body IBM_3270.Input_Stream is
                         C,
                         Ada.Strings.Right);
                      H (Lines.Length (L)) := Highlight_Mode;
+                     FG (Lines.Length (L)) := Foreground_Color;
                   end if;
                   To_Do := To_Do - 1;
                   Index := Index + 1;
