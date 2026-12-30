@@ -89,7 +89,8 @@ package body Text_Views is
       Y : Natural) is
    begin
 
-      null;
+      V.Cursor_X := X;
+      V.Cursor_Y := Y;
 
    end Update_Cursor;
 
@@ -185,5 +186,13 @@ package body Text_Views is
       V.Subtitle := L;
 
    end Set_Subtitle;
+
+   procedure Highlight_Word (
+      V : in out Text_View) is
+   begin
+
+      null;
+
+   end Highlight_Word;
 
 end Text_Views;

@@ -50,10 +50,15 @@ package Text_Views is
       V : in out Text_View;
       L : Lines.Bounded_Wide_String);
 
+   procedure Highlight_Word (
+      V : in out Text_View);
+
 private
 
    type Text_View is new Paged_Views.Paged_View with record
       AID : Buffer.Byte := 0;
+      Cursor_X : Natural := 0;
+      Cursor_Y : Natural := 0;
       Title : Lines.Bounded_Wide_String;
       Subtitle : Lines.Bounded_Wide_String;
       Page_Number : Natural := 0;

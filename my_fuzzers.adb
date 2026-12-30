@@ -4,6 +4,7 @@ with Telnet.Environ.Fuzzers;
 with IBM_3270.Input_Stream.Fuzzers;
 with IBM_3270.Structured_Field_Parser.Fuzzers;
 with Login_Views.Fuzzers;
+with Text_Views.Fuzzers;
 
 package body My_Fuzzers is
 
@@ -22,6 +23,9 @@ package body My_Fuzzers is
    Fuzzer_5 : aliased
       Buffer.Fuzzers.Buffer_Fuzzer;
 
+   Fuzzer_6 : aliased
+      Text_Views.Fuzzers.Text_View_Fuzzer;
+
    function Suite return AUnit.Test_Suites.Access_Test_Suite is
    begin
 
@@ -30,6 +34,7 @@ package body My_Fuzzers is
       AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_3'Access);
       AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_4'Access);
       AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_5'Access);
+      AUnit.Test_Suites.Add_Test (Result'Access, Fuzzer_6'Access);
 
       return Result'Access;
 
