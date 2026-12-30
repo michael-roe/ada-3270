@@ -94,6 +94,40 @@ package body Text_Views.Tests is
 
    end Test_Enter;
 
+   procedure Test_Highlights (T : in out Test_Cases.Test_Case'Class) is
+      V : Text_View;
+      Bytes_Out : Byte_Vectors.Vector;
+      Bytes_In : Byte_Vectors.Vector;
+      L : Lines.Bounded_Wide_String;
+   begin
+
+      Lines.Set_Bounded_Wide_String (L, "Blank line");
+      Line_Vectors.Append (V.Text, L);
+
+      V.To_Physical (Bytes_Out, P500'Access);
+
+      First_Field := True;
+      Parse (Bytes_Out);
+
+      Bytes_In.Append (IBM_3270.AID_Enter);
+      IBM_3270_Orders.Append_Buffer_Address (Bytes_In, 0, 0);
+      IBM_3270_Orders.Set_Buffer_Address (Bytes_In, Cursor_X + 1, Cursor_Y);
+      IBM_3270_Orders.Set_Highlighting (
+         Bytes_In,
+         IBM_3270_Orders.Underscore_Highlighted);
+      P500.Append (Bytes_In, "Hello World!");
+      IBM_3270_Orders.Set_Highlighting (
+         Bytes_In,
+         IBM_3270_Orders.Default_Highlighted);
+
+      V.From_Physical (Bytes_In, P500'Access);
+
+      Lines.Set_Bounded_Wide_String (L, "Hello World!");
+      Assert (V.Text.Element (V.Text.First_Index) = L,
+         "Text should be Hello World!");
+
+   end Test_Highlights;
+
    procedure Register_Tests (T : in out Text_View_Test) is
       use AUnit.Test_Cases.Registration;
    begin
@@ -103,6 +137,9 @@ package body Text_Views.Tests is
 
       Register_Routine (T, Test_Enter'Access,
          "Test_Enter");
+
+      Register_Routine (T, Test_Highlights'Access,
+         "Test_Highlights");
 
    end Register_Tests;
 

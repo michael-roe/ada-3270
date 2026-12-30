@@ -68,6 +68,11 @@ package body Text_Views.Fuzzers is
       for J in 1 .. 200 loop
 
          Bytes_In.Clear;
+         Bytes_In.Append (IBM_3270.AID_Enter);
+         IBM_3270_Orders.Append_Buffer_Address (Bytes_In, 0, 0);
+         IBM_3270_Orders.Set_Buffer_Address (Bytes_In,
+            Cursor_X_1 + 1,
+            Cursor_Y_1);
          Random_Byte_Vectors.Random (Bytes_In, Gen);
          V.From_Physical (Bytes_In, P500'Access);
 

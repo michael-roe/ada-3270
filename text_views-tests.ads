@@ -9,6 +9,8 @@ package Text_Views.Tests is
 
    procedure Test_Enter (T : in out Test_Cases.Test_Case'Class);
 
+   procedure Test_Highlights (T : in out Test_Cases.Test_Case'Class);
+
    procedure Register_Tests (T : in out Text_View_Test);
 
    function Name (T : Text_View_Test) return Message_String;
