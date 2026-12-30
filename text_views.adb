@@ -48,7 +48,7 @@ package body Text_Views is
          if Line_Number <= V.Text.Last_Index then
             Panel_Elements.Input_Line (J,
                P,
-               V.Text (Line_Number),
+               V.Text (Line_Number).Text,
                J = 4,
                Bytes_Out);
          else
@@ -109,8 +109,9 @@ package body Text_Views is
       Y : Natural;
       L : Lines.Bounded_Wide_String;
       H : Highlighted_Lines.Highlight_Array) is
+      HL : Highlighted_Lines.Highlighted_Line;
       Line_Number : Natural;
-      Blank_Line : Lines.Bounded_Wide_String;
+      Blank_Line : Highlighted_Lines.Highlighted_Line;
       Extra_Lines : Natural;
    begin
 
@@ -120,19 +121,25 @@ package body Text_Views is
       --  Ada.Text_IO.Put (Natural'Image (Y));
       --  Ada.Text_IO.Put (")");
       --  Ada.Text_IO.New_Line;
+      Lines.Set_Bounded_Wide_String (Blank_Line.Text, "");
+      for J in Highlighted_Lines.Highlight_Array'Range loop
+         Blank_Line.Highlights (J) := IBM_3270_Orders.Default_Highlighted;
+      end loop;
+      HL.Text := L;
+      HL.Highlights := H;
       if Y > 3 then
          Line_Number := 36 * V.Page_Number + Y - 4;
          if Line_Number > V.Text.Last_Index then
             Extra_Lines := Line_Number - V.Text.Last_Index;
             for J in 1 .. Extra_Lines - 1 loop
-               Line_Vectors.Append (V.Text, Blank_Line);
+               Highlighted_Vectors.Append (V.Text, Blank_Line);
             end loop;
-            Line_Vectors.Append (V.Text, L);
+            Highlighted_Vectors.Append (V.Text, HL);
          else
-            Line_Vectors.Replace_Element (
+            Highlighted_Vectors.Replace_Element (
                V.Text,
                Line_Number,
-               L);
+               HL);
          end if;
       end if;
 

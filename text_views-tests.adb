@@ -68,11 +68,11 @@ package body Text_Views.Tests is
       V : Text_View;
       Bytes_Out : Byte_Vectors.Vector;
       Bytes_In : Byte_Vectors.Vector;
-      L : Lines.Bounded_Wide_String;
+      HL : Highlighted_Lines.Highlighted_Line;
    begin
 
-      Lines.Set_Bounded_Wide_String (L, "Blank line");
-      Line_Vectors.Append (V.Text, L);
+      Lines.Set_Bounded_Wide_String (HL.Text, "Blank line");
+      Highlighted_Vectors.Append (V.Text, HL);
 
       V.To_Physical (Bytes_Out, P500'Access);
 
@@ -88,8 +88,8 @@ package body Text_Views.Tests is
 
       V.From_Physical (Bytes_In, P500'Access);
 
-      Lines.Set_Bounded_Wide_String (L, "Hello World!");
-      Assert (V.Text.Element (V.Text.First_Index) = L,
+      Lines.Set_Bounded_Wide_String (HL.Text, "Hello World!");
+      Assert (V.Text.Element (V.Text.First_Index).Text = HL.Text,
          "Text should be Hello World!");
 
    end Test_Enter;
@@ -98,11 +98,11 @@ package body Text_Views.Tests is
       V : Text_View;
       Bytes_Out : Byte_Vectors.Vector;
       Bytes_In : Byte_Vectors.Vector;
-      L : Lines.Bounded_Wide_String;
+      HL : Highlighted_Lines.Highlighted_Line;
    begin
 
-      Lines.Set_Bounded_Wide_String (L, "Blank line");
-      Line_Vectors.Append (V.Text, L);
+      Lines.Set_Bounded_Wide_String (HL.Text, "Blank line");
+      Highlighted_Vectors.Append (V.Text, HL);
 
       V.To_Physical (Bytes_Out, P500'Access);
 
@@ -122,8 +122,8 @@ package body Text_Views.Tests is
 
       V.From_Physical (Bytes_In, P500'Access);
 
-      Lines.Set_Bounded_Wide_String (L, "Hello World!");
-      Assert (V.Text.Element (V.Text.First_Index) = L,
+      Lines.Set_Bounded_Wide_String (HL.Text, "Hello World!");
+      Assert (V.Text.Element (V.Text.First_Index).Text = HL.Text,
          "Text should be Hello World!");
 
    end Test_Highlights;

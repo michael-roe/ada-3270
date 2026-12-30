@@ -4,7 +4,7 @@ with Code_Pages;
 with Paged_Views;
 with Lines;
 with Highlighted_Lines;
-with Line_Vectors;
+with Highlighted_Vectors;
 
 package Text_Views is
 
@@ -62,7 +62,7 @@ private
       Title : Lines.Bounded_Wide_String;
       Subtitle : Lines.Bounded_Wide_String;
       Page_Number : Natural := 0;
-      Text : Line_Vectors.Vector;
+      Text : Highlighted_Vectors.Vector;
    end record;
 
 end Text_Views;
