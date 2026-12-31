@@ -1,4 +1,5 @@
 with Ada.Text_IO;
+with Ada.Integer_Text_IO;
 with Ada.Containers;
 use type Ada.Containers.Count_Type;
 with Code_Page_310;
@@ -196,9 +197,37 @@ package body Text_Views is
 
    procedure Highlight_Word (
       V : in out Text_View) is
+      Line_Number : Natural;
+      Index : Natural;
+      HL : Highlighted_Lines.Highlighted_Line;
    begin
 
-      null;
+      if V.Cursor_X > 1 and V.Cursor_Y > 3 then
+         Line_Number := 36 * V.Page_Number + V.Cursor_Y - 4;
+         if Line_Number <= V.Text.Last_Index then
+            HL := V.Text.Element (Line_Number);
+            if V.Cursor_X - 1 <= Lines.Length (HL.Text) then
+               Index := V.Cursor_X - 1;
+               while Index > 0 and then
+                  Lines.Element (HL.Text, Index) /= ' ' loop
+                  HL.Highlights (Index) :=
+                     IBM_3270_Orders.Underscore_Highlighted;
+                  Index := Index - 1;
+               end loop;
+               Index := V.Cursor_X - 1;
+               while Index <= Lines.Length (HL.Text) and then
+                  Lines.Element (HL.Text, Index) /= ' ' loop
+                  HL.Highlights (Index) :=
+                     IBM_3270_Orders.Underscore_Highlighted;
+                  Index := Index + 1;
+               end loop;
+               Highlighted_Vectors.Replace_Element (
+                  V.Text,
+                  Line_Number,
+                  HL);
+            end if;
+         end if;
+      end if;
 
    end Highlight_Word;
 

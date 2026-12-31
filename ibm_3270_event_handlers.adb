@@ -136,6 +136,10 @@ package body IBM_3270_Event_Handlers is
          if V.State = Query_Terminal then
             V.State := Set_Reply_Mode;
          end if;
+      elsif AID = IBM_3270.AID_PF4 then
+         if V.State = Identity_Panel then
+            Text_Views.Highlight_Word (Identity_Input);
+         end if;
       elsif AID = IBM_3270.AID_PF7 then
          V.Pageable.Prev_Page;
       elsif AID = IBM_3270.AID_PF8 then
