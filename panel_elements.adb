@@ -2,6 +2,7 @@ with Code_Page_310;
 with Box_Drawing;
 with Unicode.Names.Arrows;
 with IBM_3270_Orders;
+use type IBM_3270_Orders.Highlighting;
 
 package body Panel_Elements is
 
@@ -222,6 +223,42 @@ package body Panel_Elements is
       Code_Page_310.Append (Bytes_Out, Box_Drawing.Vertical);
 
    end Input_Line;
+
+   procedure Highlighted_Input_Line (
+      Y : Natural;
+      P : Code_Pages.Code_Page_Access;
+      HL : Highlighted_Lines.Highlighted_Line;
+      Insert_Cursor : Boolean;
+      Bytes_Out : in out Byte_Vectors.Vector) is
+      H : IBM_3270_Orders.Highlighting;
+   begin
+
+      IBM_3270_Orders.Set_Buffer_Address (Bytes_Out, 0, Y);
+      Code_Page_310.Append (Bytes_Out, Box_Drawing.Vertical);
+      IBM_3270_Orders.Start_Field (Bytes_Out, False, Normal_Text);
+      if Insert_Cursor then
+         IBM_3270_Orders.Insert_Cursor (Bytes_Out);
+      end if;
+      H := IBM_3270_Orders.Default_Highlighted;
+      for J in 1 .. Lines.Length (HL.Text) loop
+         if H /= HL.Highlights (J) then
+            H := HL.Highlights (J);
+            IBM_3270_Orders.Set_Highlighting (
+               Bytes_Out,
+               H);
+         end if;
+         P.Append (Bytes_Out, "" & Lines.Element (HL.Text, J));
+      end loop;
+      if H /= IBM_3270_Orders.Default_Highlighted then
+         IBM_3270_Orders.Set_Highlighting (
+            Bytes_Out,
+            IBM_3270_Orders.Default_Highlighted);
+      end if;
+      IBM_3270_Orders.Set_Buffer_Address (Bytes_Out, 78, Y);
+      IBM_3270_Orders.Start_Field (Bytes_Out, True, Normal_Text);
+      Code_Page_310.Append (Bytes_Out, Box_Drawing.Vertical);
+
+   end Highlighted_Input_Line;
 
    procedure Empty_Input_Line (
       Y : Natural;

@@ -1,6 +1,7 @@
 with Byte_Vectors;
 with Code_Pages;
 with Lines;
+with Highlighted_Lines;
 
 package Panel_Elements is
 
@@ -96,6 +97,13 @@ package Panel_Elements is
       Y : Natural;
       P : Code_Pages.Code_Page_Access;
       L : Lines.Bounded_Wide_String;
+      Insert_Cursor : Boolean;
+      Bytes_Out : in out Byte_Vectors.Vector);
+
+   procedure Highlighted_Input_Line (
+      Y : Natural;
+      P : Code_Pages.Code_Page_Access;
+      HL : Highlighted_Lines.Highlighted_Line;
       Insert_Cursor : Boolean;
       Bytes_Out : in out Byte_Vectors.Vector);
 

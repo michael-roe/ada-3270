@@ -72,6 +72,9 @@ package body Text_Views.Tests is
    begin
 
       Lines.Set_Bounded_Wide_String (HL.Text, "Blank line");
+      for J in 1 .. Lines.Max_Length loop
+         HL.Highlights (J) := IBM_3270_Orders.Default_Highlighted;
+      end loop;
       Highlighted_Vectors.Append (V.Text, HL);
 
       V.To_Physical (Bytes_Out, P500'Access);
@@ -102,6 +105,9 @@ package body Text_Views.Tests is
    begin
 
       Lines.Set_Bounded_Wide_String (HL.Text, "Blank line");
+      for J in 1 .. Lines.Max_Length loop
+         HL.Highlights (J) := IBM_3270_Orders.Default_Highlighted;
+      end loop;
       Highlighted_Vectors.Append (V.Text, HL);
 
       V.To_Physical (Bytes_Out, P500'Access);

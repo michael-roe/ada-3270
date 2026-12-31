@@ -46,9 +46,9 @@ package body Text_Views is
       for J in 4 .. 39 loop
          Line_Number := 36 * V.Page_Number + J - 4;
          if Line_Number <= V.Text.Last_Index then
-            Panel_Elements.Input_Line (J,
+            Panel_Elements.Highlighted_Input_Line (J,
                P,
-               V.Text (Line_Number).Text,
+               V.Text (Line_Number),
                J = 4,
                Bytes_Out);
          else
