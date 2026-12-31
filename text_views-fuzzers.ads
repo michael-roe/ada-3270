@@ -7,6 +7,8 @@ package Text_Views.Fuzzers is
 
    procedure Fuzz (T : in out Test_Cases.Test_Case'Class);
 
+   procedure Fuzz_Printable (T : in out Test_Cases.Test_Case'Class);
+
    procedure Register_Tests (T : in out Text_View_Fuzzer);
 
    function Name (T : Text_View_Fuzzer) return Message_String;
